@@ -1,0 +1,557 @@
+{
+ "version": 2,
+ "workflow": {
+  "title": "WordPress Chatbot",
+  "description": "The chatbot behind the Eolas Chatbot WordPress plugin: text and voice messages from your website's visitors, answered with your persona and knowledge, remembered per visitor, and spoken aloud when voice is on.",
+  "trigger_type": "manual",
+  "input_schema": [
+   {
+    "key": "message",
+    "label": "Message",
+    "type": "text",
+    "default": "Hello! What can you help me with?",
+    "required": false,
+    "description": "What the visitor typed (text mode)."
+   },
+   {
+    "key": "mode",
+    "label": "Mode",
+    "type": "text",
+    "default": "text",
+    "required": false,
+    "description": "text, voice (a recording; Listen transcribes it) or call (a live voice call)."
+   },
+   {
+    "key": "session_id",
+    "label": "Session",
+    "type": "text",
+    "default": "test-session-0001",
+    "required": false,
+    "description": "The visitor's chat session; its history is kept in chats/<session>.json."
+   },
+   {
+    "key": "speak",
+    "label": "Speak the reply",
+    "type": "boolean",
+    "default": "false",
+    "required": false,
+    "description": "true to read the reply aloud (Speak node)."
+   },
+   {
+    "key": "call_greeting",
+    "label": "Call greeting",
+    "type": "text",
+    "default": "Greet the visitor warmly in one short sentence and ask how you can help.",
+    "required": false,
+    "description": "How the Live call node opens the call."
+   },
+   {
+    "key": "bot_name",
+    "label": "Bot name",
+    "type": "text",
+    "default": "Assistant",
+    "required": false,
+    "description": ""
+   },
+   {
+    "key": "site_name",
+    "label": "Site name",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": ""
+   },
+   {
+    "key": "site_url",
+    "label": "Site address",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": ""
+   },
+   {
+    "key": "instructions",
+    "label": "Instructions",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": "Persona and rules from the WordPress plugin."
+   },
+   {
+    "key": "knowledge",
+    "label": "Knowledge",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": "Facts about the business from the WordPress plugin (knowledge.md in Files is added too)."
+   },
+   {
+    "key": "site_search",
+    "label": "Site search",
+    "type": "boolean",
+    "default": "false",
+    "required": false,
+    "description": "true when the WordPress plugin answers search_site; the assistant is then told to search instead of getting the site with every message."
+   },
+   {
+    "key": "contact",
+    "label": "Contact",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": "Where to send visitors the bot can't help."
+   },
+   {
+    "key": "language",
+    "label": "Language",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": "Empty: reply in the visitor's language."
+   },
+   {
+    "key": "reply_length",
+    "label": "Reply length",
+    "type": "text",
+    "default": "medium",
+    "required": false,
+    "description": "short, medium or detailed."
+   },
+   {
+    "key": "history_turns",
+    "label": "History turns",
+    "type": "text",
+    "default": "12",
+    "required": false,
+    "description": "How many earlier exchanges the bot sees."
+   },
+   {
+    "key": "retention_days",
+    "label": "Keep chats (days)",
+    "type": "text",
+    "default": "30",
+    "required": false,
+    "description": "Chats untouched for this many days are deleted. 0 keeps them."
+   },
+   {
+    "key": "cleanup",
+    "label": "Clean up",
+    "type": "boolean",
+    "default": "false",
+    "required": false,
+    "description": "true deletes old chats instead of answering. The WordPress plugin sends it once a day."
+   },
+   {
+    "key": "page_title",
+    "label": "Page title",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": ""
+   },
+   {
+    "key": "page_url",
+    "label": "Page address",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": ""
+   },
+   {
+    "key": "page_content",
+    "label": "Page content",
+    "type": "text",
+    "default": "",
+    "required": false,
+    "description": "An excerpt of the page the visitor is on (only sent when site search is off)."
+   },
+   {
+    "key": "tts_provider",
+    "label": "Voice engine",
+    "type": "text",
+    "default": "openai",
+    "required": false,
+    "description": "openai, elevenlabs, google or deepgram."
+   },
+   {
+    "key": "tts_voice",
+    "label": "Voice",
+    "type": "text",
+    "default": "coral",
+    "required": false,
+    "description": ""
+   },
+   {
+    "key": "tts_model",
+    "label": "Voice model",
+    "type": "text",
+    "default": "gpt-4o-mini-tts",
+    "required": false,
+    "description": ""
+   },
+   {
+    "key": "tts_instructions",
+    "label": "Voice style",
+    "type": "text",
+    "default": "Warm, friendly and clear, like a helpful shop assistant.",
+    "required": false,
+    "description": "OpenAI gpt-4o-mini-tts only."
+   }
+  ],
+  "fresh_env_per_run": false
+ },
+ "nodes": [
+  {
+   "node_key": "about",
+   "node_type": "note",
+   "title": "About this workflow",
+   "position_x": 80,
+   "position_y": 80,
+   "config": {
+    "note_color": "yellow",
+    "note_width": 780,
+    "note_height": 180,
+    "note_text_size": "md"
+   },
+   "prompt": "## WordPress Chatbot\nThe brain behind the **Eolas Chatbot** plugin. Each visitor message is one run.\n\n- **Typed messages** go to **Reply**; **voice messages** go through **Listen** first\n- **Live calls** are handled by **Live call** until the visitor hangs up\n- Both can search your website, but only when a question needs facts"
+  },
+  {
+   "node_key": "setup",
+   "node_type": "note",
+   "title": "Set up",
+   "position_x": 890,
+   "position_y": 80,
+   "config": {
+    "note_color": "blue",
+    "note_width": 1080,
+    "note_height": 180,
+    "note_text_size": "md"
+   },
+   "prompt": "- [ ] Open **Connect** and press **Generate Keys**\n- [ ] In WordPress, go to **Settings → Eolas Chatbot** and paste the public key and the secret (private) key\n- [ ] Press **Test connection**, then **Scan website**\n\nPersona, knowledge, language and voice are set in the plugin."
+  },
+  {
+   "node_key": "l1",
+   "node_type": "note",
+   "title": "1. The visitor's message",
+   "position_x": 80,
+   "position_y": 300,
+   "config": {
+    "note_color": "gray",
+    "note_width": 480,
+    "note_height": 64,
+    "note_text_size": "md"
+   },
+   "prompt": "typed, spoken or a call"
+  },
+  {
+   "node_key": "l2",
+   "node_type": "note",
+   "title": "2. The answer",
+   "position_x": 620,
+   "position_y": 300,
+   "config": {
+    "note_color": "purple",
+    "note_width": 540,
+    "note_height": 64,
+    "note_text_size": "md"
+   },
+   "prompt": "AI, with your persona and this chat's history"
+  },
+  {
+   "node_key": "l3",
+   "node_type": "note",
+   "title": "3. Remember and speak",
+   "position_x": 1220,
+   "position_y": 300,
+   "config": {
+    "note_color": "green",
+    "note_width": 750,
+    "note_height": 64,
+    "note_text_size": "md"
+   },
+   "prompt": "exact steps, no AI"
+  },
+  {
+   "node_key": "doc_memory",
+   "node_type": "note",
+   "title": "Memory",
+   "position_x": 1490,
+   "position_y": 570,
+   "config": {
+    "note_color": "purple",
+    "note_width": 480,
+    "note_height": 108,
+    "note_text_size": "sm"
+   },
+   "prompt": "Each visitor's chat is kept in `chats/` (Files), so the bot remembers it. **Delete old chats** runs once a day, with the days set in the plugin.\n\nFacts the bot must always have can go in `knowledge.md`."
+  },
+  {
+   "node_key": "doc_search",
+   "node_type": "note",
+   "title": "Site search",
+   "position_x": 1220,
+   "position_y": 776,
+   "config": {
+    "note_color": "green",
+    "note_width": 750,
+    "note_height": 162,
+    "note_text_size": "sm"
+   },
+   "prompt": "**Reply** and **Live call** use `search_site` when a question needs facts. The run waits while WordPress searches your site and fills in the result, so site content is only sent when it's needed.\n\nKeep **Stream output** off on **Reply**: otherwise a few words written before a search could be sent as the whole answer."
+  },
+  {
+   "node_key": "doc_voice",
+   "node_type": "note",
+   "title": "Voice",
+   "position_x": 350,
+   "position_y": 830,
+   "config": {
+    "note_color": "blue",
+    "note_width": 510,
+    "note_height": 108,
+    "note_text_size": "sm"
+   },
+   "prompt": "**Listen** writes down voice messages and **Speak** reads replies aloud, in the voice set in the plugin. If speech fails, the visitor still gets the text.\n\nThe voice for calls is set on **Live call**."
+  },
+  {
+   "node_key": "start",
+   "node_type": "code",
+   "title": "Typed or spoken?",
+   "position_x": 80,
+   "position_y": 390,
+   "config": {
+    "code": {
+     "$file": "start.js"
+    }
+   }
+  },
+  {
+   "node_key": "listen",
+   "node_type": "stt",
+   "title": "Listen",
+   "position_x": 350,
+   "position_y": 570,
+   "config": {
+    "auto_record": true
+   }
+  },
+  {
+   "node_key": "prepare",
+   "node_type": "code",
+   "title": "Load the chat",
+   "position_x": 620,
+   "position_y": 390,
+   "config": {
+    "code": {
+     "$file": "prepare.js"
+    }
+   }
+  },
+  {
+   "node_key": "reply",
+   "node_type": "agent",
+   "title": "Reply",
+   "position_x": 950,
+   "position_y": 390,
+   "config": {
+    "stream_output": false,
+    "max_requests": 4,
+    "workflow_function_keys": [
+     "search_site"
+    ]
+   },
+   "prompt": "{{prepare}}\n\nChannel: {{start}}\n\nThe visitor's new message:\n{{listen}}\n\nWrite only your reply to the visitor.{{about}}{{setup}}{{l1}}{{l2}}{{l3}}{{doc_memory}}{{doc_search}}{{doc_voice}}{{connect}}{{search_site}}"
+  },
+  {
+   "node_key": "call",
+   "node_type": "realtime_speech",
+   "title": "Live call",
+   "position_x": 950,
+   "position_y": 570,
+   "prompt": "",
+   "config": {
+    "instructions": "{{prepare}}",
+    "timeout": 900,
+    "voice": "",
+    "speak_first": true,
+    "opening_prompt": "{{input.call_greeting}}",
+    "stop_function": "end_call",
+    "use_browser": false
+   }
+  },
+  {
+   "node_key": "wants_speech",
+   "node_type": "if_condition",
+   "title": "Speak it?",
+   "position_x": 1220,
+   "position_y": 390,
+   "config": {
+    "expression": "String(inputs.speak) === \"true\""
+   }
+  },
+  {
+   "node_key": "to_speech",
+   "node_type": "code",
+   "title": "Tidy for speech",
+   "position_x": 1490,
+   "position_y": 390,
+   "config": {
+    "code": {
+     "$file": "to_speech.js"
+    }
+   }
+  },
+  {
+   "node_key": "speak",
+   "node_type": "tts",
+   "title": "Speak",
+   "position_x": 1760,
+   "position_y": 390,
+   "config": {
+    "provider": "{{input.tts_provider}}",
+    "voice": "{{input.tts_voice}}",
+    "tts_model": "{{input.tts_model}}",
+    "instructions": "{{input.tts_instructions}}",
+    "text": "{{to_speech}}",
+    "auto_play": true,
+    "stream_tts": true,
+    "compression": 0,
+    "wait_for_completion": true,
+    "require_confirmation": false,
+    "continue_on_fail": true
+   }
+  },
+  {
+   "node_key": "remember",
+   "node_type": "code",
+   "title": "Save the chat",
+   "position_x": 1220,
+   "position_y": 570,
+   "config": {
+    "code": {
+     "$file": "remember.js"
+    }
+   }
+  },
+  {
+   "node_key": "cleanup",
+   "node_type": "code",
+   "title": "Delete old chats",
+   "position_x": 80,
+   "position_y": 570,
+   "config": {
+    "code": {
+     "$file": "cleanup.js"
+    }
+   }
+  },
+  {
+   "node_key": "search_site",
+   "node_type": "function_def",
+   "title": "Search the website",
+   "prompt": "",
+   "position_x": 950,
+   "position_y": 830,
+   "config": {
+    "function_name": "search_site",
+    "description": "Search this website (pages, products with prices and stock, categories, store and shipping details, policies and the business's own notes). Call it only when the visitor's question needs facts about the business or its site that you don't already have in this conversation. Never for greetings or small talk. Make one search at a time, never several in parallel. Use the result's links when you answer.",
+    "parameters": [
+     {
+      "name": "query",
+      "type": "string",
+      "required": true,
+      "description": "What to look up, in a few keywords, e.g. 'frog keychain price' or 'shipping outside Ireland'"
+     }
+    ],
+    "child_keys": [
+     "site_search"
+    ],
+    "enabled": true
+   }
+  },
+  {
+   "node_key": "site_search",
+   "node_type": "human",
+   "title": "WordPress searches",
+   "prompt": "{{fn_param.query}}",
+   "position_x": 950,
+   "position_y": 830,
+   "config": {
+    "form_fields": [
+     {
+      "key": "input",
+      "label": "Results",
+      "type": "textarea",
+      "required": false
+     }
+    ],
+    "timeout": 15
+   }
+  },
+  {
+   "node_key": "connect",
+   "node_type": "external_ws",
+   "title": "Connect",
+   "position_x": 80,
+   "position_y": 830,
+   "config": {}
+  }
+ ],
+ "edges": [
+  {
+   "source_node_key": "start",
+   "target_node_key": "listen",
+   "condition": "voice"
+  },
+  {
+   "source_node_key": "start",
+   "target_node_key": "prepare",
+   "condition": "chat"
+  },
+  {
+   "source_node_key": "start",
+   "target_node_key": "cleanup",
+   "condition": "cleanup"
+  },
+  {
+   "source_node_key": "listen",
+   "target_node_key": "prepare",
+   "condition": "on_success"
+  },
+  {
+   "source_node_key": "reply",
+   "target_node_key": "remember",
+   "condition": "on_success"
+  },
+  {
+   "source_node_key": "reply",
+   "target_node_key": "wants_speech",
+   "condition": "on_success"
+  },
+  {
+   "source_node_key": "wants_speech",
+   "target_node_key": "to_speech",
+   "condition": "on_success"
+  },
+  {
+   "source_node_key": "to_speech",
+   "target_node_key": "speak",
+   "condition": "on_success"
+  },
+  {
+   "source_node_key": "prepare",
+   "target_node_key": "reply",
+   "condition": "[reply]"
+  },
+  {
+   "source_node_key": "prepare",
+   "target_node_key": "call",
+   "condition": "[live call]"
+  },
+  {
+   "source_node_key": "call",
+   "target_node_key": "remember",
+   "condition": "on_success"
+  }
+ ]
+}
