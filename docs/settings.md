@@ -163,7 +163,7 @@ On this page: [Connection](#connection) · [Assistant](#assistant) · [Site know
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Footer credit** | The small line under the message box. | On |
+| **Footer credit** | A small "Powered by Eolas" link, or your own text, under the message box. | Off |
 | **Credit text** | Empty: "Powered by Eolas". | Empty |
 | **Credit link** | Where the credit links to. | Empty |
 | **Custom CSS** | Applied inside the chat. Classes: `.ecb-panel`, `.ecb-header`, `.ecb-msg-bot`, `.ecb-msg-user`, `.ecb-launcher`, `.ecb-teaser`, `.ecb-input`, `.ecb-call`. | Empty |

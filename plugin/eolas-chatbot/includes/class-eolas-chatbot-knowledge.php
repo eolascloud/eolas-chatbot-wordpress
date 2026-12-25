@@ -209,7 +209,7 @@ class Eolas_Chatbot_Knowledge {
 			array(
 				'timeout'             => $timeout,
 				'redirection'         => 3,
-				'sslverify'           => apply_filters( 'https_local_ssl_verify', false ),
+				'sslverify'           => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress' own filter for requests to this site.
 				'headers'             => array( 'X-Eolas-Chatbot' => 'scan' ),
 				'cookies'             => array(),
 				'limit_response_size' => 5 * MB_IN_BYTES,
@@ -426,6 +426,8 @@ class Eolas_Chatbot_Knowledge {
 
 	// ── Scanning (in batches, driven by the admin page) ──────────────────────
 
+	// Every handler below starts with guard_ajax(), which checks the nonce and the permission.
+	// phpcs:disable WordPress.Security.NonceVerification.Missing
 	private static function guard_ajax() {
 		check_ajax_referer( 'eolas_chatbot_test', 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -685,6 +687,8 @@ class Eolas_Chatbot_Knowledge {
 			)
 		);
 	}
+
+	// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 	// ── Search and context ───────────────────────────────────────────────────
 

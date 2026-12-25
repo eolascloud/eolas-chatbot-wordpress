@@ -199,7 +199,7 @@ class Eolas_Chatbot_Integrations {
 			if ( function_exists( 'pll_get_post_language' ) ) {
 				$lang = pll_get_post_language( $post->ID, 'name' );
 			} elseif ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
-				$details = apply_filters( 'wpml_post_language_details', null, $post->ID );
+				$details = apply_filters( 'wpml_post_language_details', null, $post->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
 				$lang    = is_array( $details ) && ! empty( $details['display_name'] ) ? $details['display_name'] : '';
 			}
 			if ( $lang ) {

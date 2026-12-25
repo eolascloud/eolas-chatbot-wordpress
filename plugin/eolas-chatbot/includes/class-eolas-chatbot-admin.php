@@ -12,12 +12,16 @@ class Eolas_Chatbot_Admin {
 
 	const PAGE = 'eolas-chatbot';
 
+	/** User meta: this person hid the "set it up" notice. */
+	const NOTICE_META = 'eolas_chatbot_notice_dismissed';
+
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'wp_ajax_eolas_chatbot_test', array( __CLASS__, 'ajax_test' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
+		add_action( 'admin_post_eolas_chatbot_dismiss', array( __CLASS__, 'dismiss_notice' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( EOLAS_CHATBOT_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -185,7 +189,7 @@ class Eolas_Chatbot_Admin {
 			array( 'launcher', 'offset_y', 'range', __( 'Distance from the bottom', 'eolas-chatbot' ), '', array( 'min' => 0, 'max' => 300, 'unit' => 'px' ) ),
 
 			// Appearance: branding.
-			array( 'branding', 'show_branding', 'toggle', __( 'Footer credit', 'eolas-chatbot' ), '' ),
+			array( 'branding', 'show_branding', 'toggle', __( 'Footer credit', 'eolas-chatbot' ), __( 'Off unless you turn it on. Shows a small "Powered by Eolas" link, or your own text, under the message box.', 'eolas-chatbot' ) ),
 			array( 'branding', 'branding_text', 'text', __( 'Credit text', 'eolas-chatbot' ), __( 'Empty: "Powered by Eolas".', 'eolas-chatbot' ), array( 'show_if' => array( 'show_branding' => $on ) ) ),
 			array( 'branding', 'branding_url', 'url', __( 'Credit link', 'eolas-chatbot' ), '', array( 'show_if' => array( 'show_branding' => $on ) ) ),
 			array( 'branding', 'custom_css', 'code', __( 'Custom CSS', 'eolas-chatbot' ), __( 'Applied inside the chat. Classes: <code>.ecb-panel</code>, <code>.ecb-header</code>, <code>.ecb-msg-bot</code>, <code>.ecb-msg-user</code>, <code>.ecb-launcher</code>, <code>.ecb-teaser</code>, <code>.ecb-input</code>, <code>.ecb-call</code>.', 'eolas-chatbot' ), array( 'rows' => 6 ) ),
@@ -217,7 +221,7 @@ class Eolas_Chatbot_Admin {
 			array( 'calls', 'call_max_minutes', 'range', __( 'Longest call', 'eolas-chatbot' ), '', array( 'min' => 1, 'max' => 15, 'unit' => __( 'min', 'eolas-chatbot' ), 'show_if' => array( 'live_calls' => $on ) ) ),
 
 			// Behaviour & privacy.
-			array( 'where', 'show_on', 'select', __( 'Show the chat button on', 'eolas-chatbot' ), '', self::options( array( 'all' => __( 'Every page', 'eolas-chatbot' ), 'include' => __( 'Only these pages', 'eolas-chatbot' ), 'exclude' => __( 'Every page except these', 'eolas-chatbot' ) ) ) ),
+			array( 'where', 'show_on', 'select', __( 'Show the chat button on', 'eolas-chatbot' ), '', self::options( array( 'all' => __( 'Every page', 'eolas-chatbot' ), 'include' => __( 'Only these pages', 'eolas-chatbot' ), 'exclude' => __( 'Every page except these', 'eolas-chatbot' ) ) ) ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- a menu choice, not a query.
 			array( 'where', 'page_ids', 'text', __( 'Pages', 'eolas-chatbot' ), __( 'Comma-separated IDs or slugs. <code>front</code> is the home page; <code>shop</code>, <code>cart</code>, <code>checkout</code> are the WooCommerce pages.', 'eolas-chatbot' ), array( 'show_if' => array( 'show_on' => array( 'include', 'exclude' ) ) ) ),
 			array( 'where', 'hide_mobile', 'toggle', __( 'Hide on phones', 'eolas-chatbot' ), '' ),
 			array( 'where', 'hide_logged_in', 'toggle', __( 'Hide for logged-in administrators', 'eolas-chatbot' ), '' ),
@@ -342,18 +346,32 @@ class Eolas_Chatbot_Admin {
 
 	public static function notice() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! current_user_can( 'manage_options' ) || ( $screen && 'settings_page_' . self::PAGE === $screen->id ) ) {
+		if ( ! current_user_can( 'manage_options' ) || ( $screen && 'settings_page_' . self::PAGE === $screen->id ) || get_user_meta( get_current_user_id(), self::NOTICE_META, true ) ) {
 			return;
 		}
 		$client = new Eolas_Chatbot_Client( Eolas_Chatbot::settings() );
 		if ( ! $client->is_configured() ) {
 			printf(
-				'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+				'<div class="notice notice-warning"><p>%s <a href="%s">%s</a> | <a href="%s">%s</a></p></div>',
 				esc_html__( 'Eolas Chatbot needs the workflow URL, public key and private key before it appears on your site.', 'eolas-chatbot' ),
 				esc_url( admin_url( 'options-general.php?page=' . self::PAGE ) ),
-				esc_html__( 'Set it up', 'eolas-chatbot' )
+				esc_html__( 'Set it up', 'eolas-chatbot' ),
+				esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=eolas_chatbot_dismiss' ), 'eolas_chatbot_dismiss' ) ),
+				esc_html__( 'Dismiss', 'eolas-chatbot' )
 			);
 		}
+	}
+
+	/** "Dismiss" on the notice: hide it for this person, for good. */
+	public static function dismiss_notice() {
+		check_admin_referer( 'eolas_chatbot_dismiss' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'eolas-chatbot' ), '', array( 'response' => 403 ) );
+		}
+		update_user_meta( get_current_user_id(), self::NOTICE_META, 1 );
+		$back = wp_get_referer();
+		wp_safe_redirect( $back ? $back : admin_url() );
+		exit;
 	}
 
 	/** Colours from the active block theme's palette, for the "Your theme" preset. */

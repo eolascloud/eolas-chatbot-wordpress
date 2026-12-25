@@ -187,9 +187,9 @@ Yes, the chat itself runs outside the cached page. After you change the plugin's
 </details>
 
 <details>
-<summary><b>Can I remove "Powered by Eolas"?</b></summary>
+<summary><b>Does it show "Powered by Eolas"?</b></summary>
 
-Yes. Turn off **Footer credit** under **Appearance**, or replace it with your own text and link.
+Not unless you want it to. Turn on **Footer credit** under **Appearance** to show it, or to show your own text and link.
 </details>
 
 <details>

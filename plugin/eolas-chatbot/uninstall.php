@@ -12,6 +12,7 @@ delete_option( 'eolas_chatbot_index' );
 delete_option( 'eolas_chatbot_index_new' );
 delete_option( 'eolas_chatbot_exclude' );
 delete_option( 'eolas_chatbot_last_cleanup' );
+delete_metadata( 'user', 0, 'eolas_chatbot_notice_dismissed', '', true );
 // Short-lived counters and caches.
 global $wpdb;
 $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery

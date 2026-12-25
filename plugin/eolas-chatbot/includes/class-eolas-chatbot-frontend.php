@@ -110,7 +110,9 @@ class Eolas_Chatbot_Frontend {
 				'newMessages'   => __( 'New messages', 'eolas-chatbot' ),
 				'dismiss'       => __( 'Dismiss', 'eolas-chatbot' ),
 				'searching'     => __( 'Looking that up…', 'eolas-chatbot' ),
+				/* translators: %s: the assistant's name */
 				'typing'        => __( '%s is typing…', 'eolas-chatbot' ),
+				/* translators: %d: number of characters */
 				'charsLeft'     => __( '%d characters left', 'eolas-chatbot' ),
 				'micDenied'     => __( 'Allow microphone access to send voice messages.', 'eolas-chatbot' ),
 				'micMissing'    => __( 'Voice needs a browser with microphone support over HTTPS.', 'eolas-chatbot' ),

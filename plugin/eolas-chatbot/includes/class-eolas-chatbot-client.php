@@ -16,6 +16,10 @@ use EolasChatbot\WorkflowSdk\TimeoutException;
 
 defined( 'ABSPATH' ) || exit;
 
+// Messages of exceptions are plain text, not HTML: they are sent as JSON or logged, and escaped
+// where they are shown. Escaping them here too would show visitors "can&#039;t".
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped
+
 /** A failure whose message is written for visitors. Everything else is for the site owner's log only. */
 class Eolas_Chatbot_Visitor_Exception extends Exception {}
 

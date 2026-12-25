@@ -3,7 +3,7 @@
  * Plugin Name:       Eolas Chatbot
  * Plugin URI:        https://eolas.cloud
  * Description:       A fully customizable text and voice chatbot for your site, powered by an Eolas workflow.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Eolas
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EOLAS_CHATBOT_VERSION', '1.0.1' );
+define( 'EOLAS_CHATBOT_VERSION', '1.0.2' );
 define( 'EOLAS_CHATBOT_FILE', __FILE__ );
 define( 'EOLAS_CHATBOT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EOLAS_CHATBOT_URL', plugin_dir_url( __FILE__ ) );
@@ -114,7 +114,7 @@ final class Eolas_Chatbot {
 			'offset_x'         => 20,
 			'offset_y'         => 20,
 			'font'             => 'inherit',
-			'show_branding'    => 1,
+			'show_branding'    => 0, // Only when the site owner turns it on (WordPress.org guideline 10).
 			'branding_text'    => '',
 			'branding_url'     => '',
 			'custom_css'       => '',
@@ -173,7 +173,6 @@ final class Eolas_Chatbot {
 	}
 
 	public static function init() {
-		load_plugin_textdomain( 'eolas-chatbot', false, dirname( plugin_basename( EOLAS_CHATBOT_FILE ) ) . '/languages' );
 		Eolas_Chatbot_Knowledge::init();
 		Eolas_Chatbot_Admin::init();
 		Eolas_Chatbot_Rest::init();

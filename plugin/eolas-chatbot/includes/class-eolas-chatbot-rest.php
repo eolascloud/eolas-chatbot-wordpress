@@ -354,8 +354,8 @@ class Eolas_Chatbot_Rest {
 		if ( function_exists( 'apache_setenv' ) ) {
 			apache_setenv( 'no-gzip', '1' );
 		}
-		ini_set( 'zlib.output_compression', '0' ); // phpcs:ignore WordPress.PHP.IniSet.Risky
-		ini_set( 'implicit_flush', '1' ); // phpcs:ignore WordPress.PHP.IniSet.Risky
+		ini_set( 'zlib.output_compression', '0' ); // phpcs:ignore WordPress.PHP.IniSet.Risky, Squiz.PHP.DiscouragedFunctions.Discouraged -- only this response, which is streamed.
+		ini_set( 'implicit_flush', '1' ); // phpcs:ignore WordPress.PHP.IniSet.Risky, Squiz.PHP.DiscouragedFunctions.Discouraged -- only this response, which is streamed.
 		while ( ob_get_level() > 0 ) {
 			ob_end_clean();
 		}
