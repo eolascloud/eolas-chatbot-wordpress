@@ -9,7 +9,7 @@
 const fs = await import("node:fs");
 const path = await import("node:path");
 
-// "{{" is broken up too: Eolas would fill in {{input.…}} typed by a visitor like one of the workflow's own.
+// "{{" is broken up too: Eolas Cloud would fill in {{input.…}} typed by a visitor like one of the workflow's own.
 const plain = (value) => String(value ?? "").replace(/\{(?=\{)/g, "{ ");
 const clean = (value, max) => plain(value).replace(/\[+\s*(reply|live call)\s*\]+/gi, "$1").replace(/#{2,}/g, "#").trim().slice(0, max);
 const sessionId = String(inputs.session_id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);

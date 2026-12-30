@@ -1,4 +1,4 @@
-/* Eolas Chatbot widget. Loaded inside the widget's shadow root, so theme CSS can't reach it.
+/* Eolas Cloud Chatbot widget. Loaded inside the widget's shadow root, so theme CSS can't reach it.
    Colours come from the settings as custom properties set on :host. */
 
 :host {

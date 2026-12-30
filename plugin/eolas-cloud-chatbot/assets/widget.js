@@ -1,10 +1,10 @@
 /**
- * Eolas Chatbot widget.
+ * Eolas Cloud Chatbot widget.
  *
  * Text and voice messages go to WordPress (POST …/eolas-chatbot/v1/chat), which
- * runs the Eolas workflow and streams the answer back as NDJSON. Live calls get a
+ * runs the Eolas Cloud workflow and streams the answer back as NDJSON. Live calls get a
  * one-time token from WordPress (…/call) that only reaches the browser's own run,
- * then talk to the workflow's Realtime node with the Eolas workflow SDK.
+ * then talk to the workflow's Realtime node with the Eolas Cloud workflow SDK.
  *
  * Everything renders inside a shadow root so the site's theme can't break it.
  */
@@ -184,7 +184,7 @@
 		return btoa(binary);
 	}
 
-	/** PCM bytes from Eolas (raw 16-bit LE, or 8-bit unsigned when compressed) → Float32 samples. */
+	/** PCM bytes from Eolas Cloud (raw 16-bit LE, or 8-bit unsigned when compressed) → Float32 samples. */
 	function pcmToFloat(bytes, format) {
 		var out;
 		if (format === 'pcm_u8') {
@@ -252,7 +252,7 @@
 		this.nextTime = 0;
 	};
 
-	// ── Live call turn-taking (port of the Eolas app's RealtimeVoiceSession) ───
+	// ── Live call turn-taking (port of the Eolas Cloud app's RealtimeVoiceSession) ───
 	// The provider's own VAD is off unless the model is "live" (providerTurns):
 	// this decides when the visitor starts and stops talking and sends commits,
 	// never forwards the mic while the model's voice plays (echo), and only lets
@@ -1103,7 +1103,7 @@
 
 	Widget.prototype.fakeTurn = function (reply) {
 		var self = this;
-		var sample = 'This is a **preview**. On your site, your Eolas workflow answers here as ' + (this.config.botName || 'the assistant') + ', in your style and colours.';
+		var sample = 'This is a **preview**. On your site, your Eolas Cloud workflow answers here as ' + (this.config.botName || 'the assistant') + ', in your style and colours.';
 		var words = sample.split(' ');
 		var i = 0;
 		var tick = function () {

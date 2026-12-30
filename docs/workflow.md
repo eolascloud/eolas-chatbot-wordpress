@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/workflow-dark.webp">
-  <img src="images/workflow.webp" alt="The WordPress Chatbot workflow on the Eolas canvas" width="100%">
+  <img src="images/workflow.webp" alt="The WordPress Chatbot workflow on the Eolas Cloud canvas" width="100%">
 </picture>
 
 ## What each step does
@@ -40,7 +40,7 @@ Open **Reply** and pick a model, or leave it on the default. A small, fast model
 
 ## Ideas for making it yours
 
-Add steps on the canvas yourself, or ask **Eolas Assist** in plain words.
+Add steps on the canvas yourself, or ask **Eolas Cloud Assist** in plain words.
 
 - **Tell a person.** After **Save the chat**, add an AI condition ("Is the visitor asking for a human?") and an email step.
 - **Look up orders.** Add a function such as `check_order(order_number)` that calls your shop's API, and switch it on in the functions list of **Reply** and **Live call**. Check something only the customer knows, such as their email address, before you share order details.

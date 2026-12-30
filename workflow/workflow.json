@@ -2,7 +2,7 @@
  "version": 2,
  "workflow": {
   "title": "WordPress Chatbot",
-  "description": "The chatbot behind the Eolas Chatbot WordPress plugin: text and voice messages from your website's visitors, answered with your persona and knowledge, remembered per visitor, and spoken aloud when voice is on.",
+  "description": "The chatbot behind the Eolas Cloud Chatbot WordPress plugin: text and voice messages from your website's visitors, answered with your persona and knowledge, remembered per visitor, and spoken aloud when voice is on.",
   "trigger_type": "manual",
   "input_schema": [
    {
@@ -213,7 +213,7 @@
     "note_height": 180,
     "note_text_size": "md"
    },
-   "prompt": "## WordPress Chatbot\nThe brain behind the **Eolas Chatbot** plugin. Each visitor message is one run.\n\n- **Typed messages** go to **Reply**; **voice messages** go through **Listen** first\n- **Live calls** are handled by **Live call** until the visitor hangs up\n- Both can search your website, but only when a question needs facts"
+   "prompt": "## WordPress Chatbot\nThe brain behind the **Eolas Cloud Chatbot** plugin. Each visitor message is one run.\n\n- **Typed messages** go to **Reply**; **voice messages** go through **Listen** first\n- **Live calls** are handled by **Live call** until the visitor hangs up\n- Both can search your website, but only when a question needs facts"
   },
   {
    "node_key": "setup",
@@ -227,7 +227,7 @@
     "note_height": 180,
     "note_text_size": "md"
    },
-   "prompt": "- [ ] Open **Connect** and press **Generate Keys**\n- [ ] In WordPress, go to **Settings → Eolas Chatbot** and paste the public key and the secret (private) key\n- [ ] Press **Test connection**, then **Scan website**\n\nPersona, knowledge, language and voice are set in the plugin."
+   "prompt": "- [ ] Open **Connect** and press **Generate Keys**\n- [ ] In WordPress, go to **Settings → Eolas Cloud Chatbot** and paste the public key and the secret (private) key\n- [ ] Press **Test connection**, then **Scan website**\n\nPersona, knowledge, language and voice are set in the plugin."
   },
   {
    "node_key": "l1",

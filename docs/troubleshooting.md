@@ -1,17 +1,27 @@
 # Troubleshooting
 
-Start with **Settings → Eolas Chatbot → Connection → Test connection**. It checks the address, both keys and the workflow in one go.
+Start with **Settings → Eolas Cloud Chatbot → Connection → Test connection**. It checks the address, both keys and the workflow in one go.
 
 ## Connecting
 
 | Message | What to do |
 |---|---|
-| **Eolas refused the private key (401)** | Copy the secret key again. If you no longer have it, press **Generate Keys** on the **Connect** node and paste both new keys |
-| **Eolas refused the connection (403)** | The **Connect** node only allows certain websites or IP addresses. Add your site's address, and your server's IP address if you use an IP list |
-| **Eolas does not know this public key (404)** | The keys were replaced, or the workflow was deleted. Copy the public key again |
+| **Eolas Cloud refused the private key (401)** | Copy the secret key again. If you no longer have it, press **Generate Keys** on the **Connect** node and paste both new keys |
+| **Eolas Cloud refused the connection (403)** | The **Connect** node only allows certain websites or IP addresses. Add your site's address, and your server's IP address if you use an IP list |
+| **Eolas Cloud does not know this public key (404)** | The keys were replaced, or the workflow was deleted. Copy the public key again |
 | **It is not the WordPress Chatbot workflow** | The keys belong to another workflow. Use the ones on this workflow's **Connect** node |
 | **This is an older version of the workflow** | It works, but sends site content with every message and costs more. [Update the workflow](workflow.md#update-to-a-newer-version) |
 | A timeout, or no connection at all | Your host may block outgoing connections. Ask them to allow `api.eolas.cloud` on port 443 |
+
+## Updating from "Eolas Chatbot"
+
+The plugin used to be called Eolas Chatbot, in the folder `eolas-chatbot`. WordPress sees Eolas Cloud Chatbot (`eolas-cloud-chatbot`) as another plugin, so replace the old one by hand:
+
+1. Upload the new zip, but don't activate it yet.
+2. Deactivate **Eolas Chatbot**, then activate **Eolas Cloud Chatbot**. Your settings, keys and site index are already there.
+3. Delete **Eolas Chatbot**. Do this last: if the new plugin isn't active, deleting the old one also deletes the settings.
+
+Both can't be active at once: WordPress then says the plugin caused a fatal error and leaves it off.
 
 ## The chat button doesn't show
 
@@ -30,7 +40,7 @@ Start with **Settings → Eolas Chatbot → Connection → Test connection**. It
 
 **Its answers are out of date.** Turn on **Keep it up to date**. Updates use WP-Cron, so if it's disabled on your site, set up a real cron job. Run **Scan website** after an import or a price change made directly in the database.
 
-**"The assistant could not answer right now."** Press **Test connection** first: visitors get this message for connection problems too. If that passes, open the workflow in Eolas and look at its **Run history**. The most common cause is running out of credits.
+**"The assistant could not answer right now."** Press **Test connection** first: visitors get this message for connection problems too. If that passes, open the workflow in Eolas Cloud and look at its **Run history**. The most common cause is running out of credits.
 
 **"The assistant took too long to answer."** Use a faster model, or raise **Answer timeout** in the **Connection** tab. Your host may have its own, shorter limit.
 
@@ -45,7 +55,7 @@ Start with **Settings → Eolas Chatbot → Connection → Test connection**. It
 **Calls don't start.**
 
 - Check that your account has credits left. Calls use more than typed messages.
-- The visitor's browser connects to Eolas directly for a call, so a company network or browser extension that blocks WebSockets also blocks calls.
+- The visitor's browser connects to Eolas Cloud directly for a call, so a company network or browser extension that blocks WebSockets also blocks calls.
 - If your site has a Content Security Policy, allow `wss://api.eolas.cloud` in `connect-src`.
 - If the **Connect** node only allows certain IP addresses, visitors can't call. Restrict it by website instead.
 
@@ -59,7 +69,7 @@ Your site reached **Messages for the whole site**: 500 messages or 100 calls in 
 
 ## Old conversations aren't deleted
 
-Look under **Behaviour & privacy → Delete conversations in Eolas after**. It shows when the last clean-up ran, and why it failed if it did.
+Look under **Behaviour & privacy → Delete conversations in Eolas Cloud after**. It shows when the last clean-up ran, and why it failed if it did.
 
 - **There's no last clean-up, or it was days ago.** The clean-up uses WP-Cron, which runs when someone visits your site. If it's disabled, or your site has very few visits, set up a real cron job.
 - **"This version of the workflow can't do it."** Import the new `WordPress Chatbot.eworkflow`, press **Generate Keys** on its **Connect** step and paste the new keys into the plugin.
@@ -70,7 +80,7 @@ Reading pages *as visitors see them* means your server opens its own pages. Some
 
 ## See what went wrong
 
-Turn on the WordPress log in `wp-config.php`. Lines from the plugin start with `[Eolas Chatbot]` in `wp-content/debug.log`.
+Turn on the WordPress log in `wp-config.php`. Lines from the plugin start with `[Eolas Cloud Chatbot]` in `wp-content/debug.log`.
 
 ```php
 define( 'WP_DEBUG', true );
@@ -78,4 +88,4 @@ define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 ```
 
-Turn it off again when you're done. In Eolas, **Run history** shows every step of every message.
+Turn it off again when you're done. In Eolas Cloud, **Run history** shows every step of every message.

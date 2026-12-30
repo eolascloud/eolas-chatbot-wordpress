@@ -1,4 +1,4 @@
-/* Settings → Eolas Chatbot: tabs, conditional fields, pickers, presets, export/import,
+/* Settings → Eolas Cloud Chatbot: tabs, conditional fields, pickers, presets, export/import,
    connection test and the live preview. */
 (function ($) {
 	'use strict';

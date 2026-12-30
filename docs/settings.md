@@ -1,6 +1,6 @@
 # Settings
 
-Everything lives in **Settings → Eolas Chatbot**, in six tabs with a live preview beside them. Settings that depend on another one appear only when they apply.
+Everything lives in **Settings → Eolas Cloud Chatbot**, in six tabs with a live preview beside them. Settings that depend on another one appear only when they apply.
 
 - **Save changes** publishes them. Nothing changes on your site before that, except **Scan website** and the on/off switches in *Indexed content*, which work at once.
 - **Export** downloads your settings as a file and **Import** loads one, so you can reuse a design on another site.
@@ -12,7 +12,7 @@ On this page: [Connection](#connection) · [Assistant](#assistant) · [Site know
 
 <img src="images/settings-connection.webp" alt="The Connection tab of the plugin settings, with a live preview of the chat on the right" width="900">
 
-### Eolas workflow
+### Eolas Cloud workflow
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -24,7 +24,7 @@ On this page: [Connection](#connection) · [Assistant](#assistant) · [Site know
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Verify SSL certificate** | Keep this on. It makes sure your site is really talking to Eolas. | On |
+| **Verify SSL certificate** | Keep this on. It makes sure your site is really talking to Eolas Cloud. | On |
 | **Answer timeout** | How long to wait for a reply before giving up. From 15 to 300. | 90 s |
 
 ## Assistant
@@ -163,8 +163,8 @@ On this page: [Connection](#connection) · [Assistant](#assistant) · [Site know
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Footer credit** | A small "Powered by Eolas" link, or your own text, under the message box. | Off |
-| **Credit text** | Empty: "Powered by Eolas". | Empty |
+| **Footer credit** | A small "Powered by Eolas Cloud" link, or your own text, under the message box. | Off |
+| **Credit text** | Empty: "Powered by Eolas Cloud". | Empty |
 | **Credit link** | Where the credit links to. | Empty |
 | **Custom CSS** | Applied inside the chat. Classes: `.ecb-panel`, `.ecb-header`, `.ecb-msg-bot`, `.ecb-msg-user`, `.ecb-launcher`, `.ecb-teaser`, `.ecb-input`, `.ecb-call`. | Empty |
 
@@ -228,7 +228,7 @@ The voice used during live calls is not set here. Choose it on the **Live call**
 | Setting | What it does | Default |
 |---|---|---|
 | **Keep the chat across pages** | Stored in the visitor's browser. | On |
-| **Delete conversations in Eolas after** | Checked once a day, counted from the last message. The result of the last clean-up is shown below the setting. 0 keeps them forever. From 0 to 365. | 30 days |
+| **Delete conversations in Eolas Cloud after** | Checked once a day, counted from the last message. The result of the last clean-up is shown below the setting. 0 keeps them forever. From 0 to 365. | 30 days |
 | **Ask for consent first** | Visitors must agree before their first message. | Off |
 | **Consent text** | What they agree to. | I agree that my messages are processed to answer my questions. |
 | **Privacy notice** | Small print under the input. Links like [Privacy policy](https://…) work. | Empty |

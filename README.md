@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.webp" alt="Eolas Chatbot for WordPress: a chat window and a live voice call side by side" width="100%">
+  <img src="docs/images/banner.webp" alt="Eolas Cloud Chatbot for WordPress: a chat window and a live voice call side by side" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
   <a href="docs/troubleshooting.md">Troubleshooting</a>
 </p>
 
-An AI assistant for your WordPress site that visitors can type to, send voice messages to, or call. It looks things up on your site before it answers, and it runs on an [Eolas](https://eolas.cloud) workflow you can open, read and change.
+An AI assistant for your WordPress site that visitors can type to, send voice messages to, or call. It looks things up on your site before it answers, and it runs on an [Eolas Cloud](https://eolas.cloud) workflow you can open, read and change.
 
 <p align="center">
   <img src="docs/images/chat.gif" alt="A visitor asks which plant is safe for a cat. The assistant recommends the Boston Fern with its price and stock, then works out the total with delivery to Galway." width="900">
@@ -29,7 +29,7 @@ That recording is the real plugin, in real time. Nobody told it the answer: it f
 
 | Type | Send a voice message | Call |
 |---|---|---|
-| Replies with links, bold text and lists, plus suggested questions to get started. | The visitor records, Eolas writes it down, and the reply can be read aloud. | A live conversation. Visitors can interrupt, and the transcript stays in the chat. |
+| Replies with links, bold text and lists, plus suggested questions to get started. | The visitor records, Eolas Cloud writes it down, and the reply can be read aloud. | A live conversation. Visitors can interrupt, and the transcript stays in the chat. |
 
 <p align="center">
   <a href="docs/video/live-call.mp4"><img src="docs/images/live-call.webp" alt="Play the recording of a live call with the assistant, one minute, with sound" width="900"></a>
@@ -51,21 +51,21 @@ However visitors reach it, the assistant replies in their language, unless you c
 
 ## Set it up
 
-You need a WordPress site and an [Eolas account](https://eolas.cloud/account#signup).
+You need a WordPress site and an [Eolas Cloud account](https://eolas.cloud/account#signup).
 
 **1. Download two files**
 
-- [**eolas-chatbot.zip**](eolas-chatbot.zip?raw=true), the plugin
+- [**eolas-cloud-chatbot.zip**](eolas-cloud-chatbot.zip?raw=true), the plugin
 - [**WordPress Chatbot.eworkflow**](WordPress%20Chatbot.eworkflow?raw=true), the workflow that answers
 
-**2. Import the workflow.** In [Eolas](https://app.eolas.cloud), go to **Workflows → Import** and choose the `.eworkflow` file. Open its **Connect** node and press **Generate Keys**. Copy the public key and the secret key now: the secret is shown only once.
+**2. Import the workflow.** In [Eolas Cloud](https://app.eolas.cloud), go to **Workflows → Import** and choose the `.eworkflow` file. Open its **Connect** node and press **Generate Keys**. Copy the public key and the secret key now: the secret is shown only once.
 
 **3. Install the plugin.** In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip and activate it.
 
-**4. Connect them.** In **Settings → Eolas Chatbot**, paste the public key, and paste the secret key into **Private key**. Press **Test connection**, then **Save changes**. Leave the workflow URL as it is.
+**4. Connect them.** In **Settings → Eolas Cloud Chatbot**, paste the public key, and paste the secret key into **Private key**. Press **Test connection**, then **Save changes**. Leave the workflow URL as it is.
 
 <p align="center">
-  <img src="docs/images/settings-connection.webp" alt="The Connection tab after a successful test: Connected to the Eolas workflow WordPress Chatbot. The chatbot is ready." width="900">
+  <img src="docs/images/settings-connection.webp" alt="The Connection tab after a successful test: Connected to the Eolas Cloud workflow WordPress Chatbot. The chatbot is ready." width="900">
 </p>
 
 **5. Let it read your site.** Open the **Site knowledge** tab and press **Scan website**.
@@ -137,7 +137,7 @@ What happens after a visitor presses send isn't hidden. It's a workflow you can 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/workflow-dark.webp">
-    <img src="docs/images/workflow.webp" alt="The WordPress Chatbot workflow in Eolas: a message is typed, spoken or a call, the chat history is loaded, the AI replies, and the chat is saved and optionally read aloud" width="100%">
+    <img src="docs/images/workflow.webp" alt="The WordPress Chatbot workflow in Eolas Cloud: a message is typed, spoken or a call, the chat history is loaded, the AI replies, and the chat is saved and optionally read aloud" width="100%">
   </picture>
 </p>
 
@@ -147,17 +147,17 @@ AI does the talking. Plain code does the rest: loading the history, saving the c
 
 - **The private key stays on your server.** WordPress signs a one-time token for each connection.
 - **Typed and voice messages go through WordPress.** The browser never connects to your workflow for them.
-- **Live calls connect the visitor's browser to Eolas**, with a one-time token that only works for that call. The call's settings pass through the browser encrypted, so a caller can't read or change your instructions.
+- **Live calls connect the visitor's browser to Eolas Cloud**, with a one-time token that only works for that call. The call's settings pass through the browser encrypted, so a caller can't read or change your instructions.
 - **Limits protect your credits**, per visitor and for the whole site.
 - **Don't tell the assistant secrets.** It's told not to reveal its instructions, but an AI can be talked into it. Only write what you'd tell a customer.
-- **Conversations are kept in your workflow's files** in Eolas, and in the visitor's browser. A daily clean-up deletes chats left untouched for 30 days; you can change the number of days.
-- **Messages are processed by the AI and speech providers you use in Eolas.** Mention this in your privacy policy, and turn on the consent prompt if you need it.
+- **Conversations are kept in your workflow's files** in Eolas Cloud, and in the visitor's browser. A daily clean-up deletes chats left untouched for 30 days; you can change the number of days.
+- **Messages are processed by the AI and speech providers you use in Eolas Cloud.** Mention this in your privacy policy, and turn on the consent prompt if you need it.
 
 More detail is in [how it works](docs/developers.md#how-a-message-travels).
 
 ## What it costs
 
-The plugin and the workflow are free and open source. Eolas runs the workflow, and each message uses credits from your [Eolas plan](https://eolas.cloud/#pricing), mostly for the AI model. Live calls use the most, because speech costs more than text. To spend less, use a smaller model, shorten the memory, lower **Results per search**, or set a shorter limit for calls. See [plans and credits](https://eolas.cloud/docs/plans).
+The plugin and the workflow are free and open source. Eolas Cloud runs the workflow, and each message uses credits from your [Eolas Cloud plan](https://eolas.cloud/#pricing), mostly for the AI model. Live calls use the most, because speech costs more than text. To spend less, use a smaller model, shorten the memory, lower **Results per search**, or set a shorter limit for calls. See [plans and credits](https://eolas.cloud/docs/plans).
 
 ## Requirements
 
@@ -187,7 +187,7 @@ Yes, the chat itself runs outside the cached page. After you change the plugin's
 </details>
 
 <details>
-<summary><b>Does it show "Powered by Eolas"?</b></summary>
+<summary><b>Does it show "Powered by Eolas Cloud"?</b></summary>
 
 Not unless you want it to. Turn on **Footer credit** under **Appearance** to show it, or to show your own text and link.
 </details>
@@ -201,7 +201,7 @@ Yes. Import the workflow once per site so each has its own keys and chats. **Exp
 <details>
 <summary><b>What happens if I uninstall it?</b></summary>
 
-WordPress deletes the plugin's settings and index. Conversations stay in the workflow's files in Eolas until you delete them there.
+WordPress deletes the plugin's settings and index. Conversations stay in the workflow's files in Eolas Cloud until you delete them there.
 </details>
 
 Something not working? Try [troubleshooting](docs/troubleshooting.md).
@@ -219,4 +219,4 @@ To connect something else to a workflow, use the [PHP SDK](https://github.com/eo
 
 ## License
 
-[GPL-2.0-or-later](LICENSE). The bundled Eolas workflow SDKs, for [PHP](https://github.com/eolascloud/workflow-sdk-php) and [JavaScript](https://www.npmjs.com/package/@eolas.cloud/workflow-sdk), are MIT licensed.
+[GPL-2.0-or-later](LICENSE). The bundled Eolas Cloud workflow SDKs, for [PHP](https://github.com/eolascloud/workflow-sdk-php) and [JavaScript](https://www.npmjs.com/package/@eolas.cloud/workflow-sdk), are MIT licensed.

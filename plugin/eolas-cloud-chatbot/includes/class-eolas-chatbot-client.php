@@ -1,6 +1,6 @@
 <?php
 /**
- * Runs one chat turn on the Eolas "WordPress Chatbot" workflow, with the Eolas workflow SDK
+ * Runs one chat turn on the Eolas Cloud "WordPress Chatbot" workflow, with the Eolas Cloud workflow SDK
  * for PHP (includes/vendor/eolas-workflow-sdk).
  *
  * WordPress is the only client of the workflow's Workflow SDK:
@@ -48,7 +48,7 @@ class Eolas_Chatbot_Client {
 			'once'   => in_array( 'once', $eolas->info['tokenScopes'], true ),
 		);
 		if ( get_transient( $this->support_key() ) !== $value ) {
-			// Without "once" there are no live calls: look again soon, in case Eolas was updated.
+			// Without "once" there are no live calls: look again soon, in case Eolas Cloud was updated.
 			set_transient( $this->support_key(), $value, $value['once'] ? DAY_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
 		}
 	}
@@ -56,7 +56,7 @@ class Eolas_Chatbot_Client {
 	/**
 	 * What the workflow supports: the remembered answer, or a quick connection to ask.
 	 *
-	 * @return array{search:bool, once:bool}|null Null when Eolas can't be reached.
+	 * @return array{search:bool, once:bool}|null Null when Eolas Cloud can't be reached.
 	 */
 	public function support() {
 		$known = get_transient( $this->support_key() );
@@ -121,7 +121,7 @@ class Eolas_Chatbot_Client {
 	/**
 	 * Where a visitor's browser connects for a live call, with a one-time token that can start
 	 * this call and nothing else. The private key stays here, and the inputs (the assistant's
-	 * instructions among them) are sealed: only Eolas can open them. The browser uses this with
+	 * instructions among them) are sealed: only Eolas Cloud can open them. The browser uses this with
 	 * the JavaScript SDK (assets/vendor/eolas-workflow-sdk.js).
 	 *
 	 * @return array{url:string, token:string, inputs:array}
@@ -140,19 +140,19 @@ class Eolas_Chatbot_Client {
 	private function open( $timeout = 10 ) {
 		$parsed = self::parse_workflow_url( $this->settings['workflow_url'] );
 		if ( ! $parsed['base'] ) {
-			throw new Exception( __( 'The workflow URL is not valid.', 'eolas-chatbot' ) );
+			throw new Exception( __( 'The workflow URL is not valid.', 'eolas-cloud-chatbot' ) );
 		}
 		if ( $parsed['url_key'] && trim( $this->settings['public_key'] ) !== $parsed['url_key'] ) {
-			throw new Exception( __( 'The public key does not match the key in the workflow URL.', 'eolas-chatbot' ) );
+			throw new Exception( __( 'The public key does not match the key in the workflow URL.', 'eolas-cloud-chatbot' ) );
 		}
 		$eolas = $this->eolas( $timeout );
 		try {
 			$eolas->connect();
 		} catch ( EolasException $e ) {
 			$messages = array(
-				401 => __( 'Eolas refused the private key (401). Copy the Secret Key again from the workflow\'s Connect node.', 'eolas-chatbot' ),
-				403 => __( 'Eolas refused the connection (403): this site or server is not on the Connect node\'s whitelist.', 'eolas-chatbot' ),
-				404 => __( 'Eolas does not know this public key (404). Generate keys on the Connect node and copy them again.', 'eolas-chatbot' ),
+				401 => __( 'Eolas Cloud refused the private key (401). Copy the Secret Key again from the workflow\'s Connect node.', 'eolas-cloud-chatbot' ),
+				403 => __( 'Eolas Cloud refused the connection (403): this site or server is not on the Connect node\'s whitelist.', 'eolas-cloud-chatbot' ),
+				404 => __( 'Eolas Cloud does not know this public key (404). Generate keys on the Connect node and copy them again.', 'eolas-cloud-chatbot' ),
 			);
 			throw new Exception( isset( $messages[ $e->httpStatus ] ) ? $messages[ $e->httpStatus ] : $e->getMessage() ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 		}
@@ -182,7 +182,7 @@ class Eolas_Chatbot_Client {
 	}
 
 	/**
-	 * Delete the conversations in Eolas that nobody has touched for $days days.
+	 * Delete the conversations in Eolas Cloud that nobody has touched for $days days.
 	 * The run goes straight to the workflow's "Delete old chats" step; no AI is used.
 	 *
 	 * @return int How many were deleted.
@@ -193,7 +193,7 @@ class Eolas_Chatbot_Client {
 		try {
 			if ( ! $eolas->hasInput( 'cleanup' ) ) {
 				// An older workflow would answer this run as if it were a visitor's message.
-				throw new Exception( __( 'This version of the workflow can\'t do it. Import the new "WordPress Chatbot.eworkflow" and use its keys.', 'eolas-chatbot' ) );
+				throw new Exception( __( 'This version of the workflow can\'t do it. Import the new "WordPress Chatbot.eworkflow" and use its keys.', 'eolas-cloud-chatbot' ) );
 			}
 			$result = $eolas->runAndWait(
 				array(
@@ -203,7 +203,7 @@ class Eolas_Chatbot_Client {
 				60
 			);
 		} catch ( TimeoutException $e ) {
-			throw new Exception( __( 'Eolas took too long to answer.', 'eolas-chatbot' ) );
+			throw new Exception( __( 'Eolas Cloud took too long to answer.', 'eolas-cloud-chatbot' ) );
 		} finally {
 			$eolas->close();
 		}
@@ -262,7 +262,7 @@ class Eolas_Chatbot_Client {
 				$run = $eolas->run( $inputs );
 			} catch ( EolasException $e ) {
 				self::log( 'Workflow error: ' . $e->getMessage() );
-				throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant could not start. Please try again later.', 'eolas-chatbot' ) );
+				throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant could not start. Please try again later.', 'eolas-cloud-chatbot' ) );
 			}
 			$emit( array( 'type' => 'start' ) );
 
@@ -271,7 +271,7 @@ class Eolas_Chatbot_Client {
 				function ( $error ) {
 					self::log( 'Workflow error: ' . $error['message'] );
 					if ( false !== stripos( $error['message'], 'stt' ) ) {
-						throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant could not understand the recording. Please try again.', 'eolas-chatbot' ) );
+						throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant could not understand the recording. Please try again.', 'eolas-cloud-chatbot' ) );
 					}
 				}
 			);
@@ -285,7 +285,7 @@ class Eolas_Chatbot_Client {
 					// Without the query: it is the assistant's own words, not the visitor's.
 					$emit( array( 'type' => 'searching' ) );
 					$results = $search ? (string) call_user_func( $search, trim( $input['message'] ) ) : '';
-					$run->resume( self::SEARCH_NODE, array( 'input' => '' !== $results ? $results : __( 'Site search is not available.', 'eolas-chatbot' ) ) );
+					$run->resume( self::SEARCH_NODE, array( 'input' => '' !== $results ? $results : __( 'Site search is not available.', 'eolas-cloud-chatbot' ) ) );
 				}
 			);
 			$run->on(
@@ -295,7 +295,7 @@ class Eolas_Chatbot_Client {
 						return;
 					}
 					if ( ! $audio ) {
-						throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant expected a voice message.', 'eolas-chatbot' ) );
+						throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant expected a voice message.', 'eolas-cloud-chatbot' ) );
 					}
 					$audio_sent = true;
 					$run->sendSttAudio( $step['nodeKey'], base64_decode( $audio['data'] ), $audio['mime'] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
@@ -372,7 +372,7 @@ class Eolas_Chatbot_Client {
 				$result = $run->wait( max( 1, $deadline - microtime( true ) ) );
 			} catch ( TimeoutException $e ) {
 				$run->cancel();
-				throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant took too long to answer. Please try again.', 'eolas-chatbot' ) );
+				throw new Eolas_Chatbot_Visitor_Exception( __( 'The assistant took too long to answer. Please try again.', 'eolas-cloud-chatbot' ) );
 			}
 		} finally {
 			$eolas->close();
@@ -388,15 +388,15 @@ class Eolas_Chatbot_Client {
 		$detail = $failure ? $failure : ( $result->error ? $result->error : $result->status );
 		self::log( 'Run ' . $result->runId . ' ended without a reply: ' . $detail ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 		if ( false !== stripos( $detail, 'No speech' ) ) {
-			throw new Eolas_Chatbot_Visitor_Exception( __( 'I couldn\'t hear anything in that recording. Please try again.', 'eolas-chatbot' ) );
+			throw new Eolas_Chatbot_Visitor_Exception( __( 'I couldn\'t hear anything in that recording. Please try again.', 'eolas-cloud-chatbot' ) );
 		}
-		throw new Eolas_Chatbot_Visitor_Exception( __( 'Sorry, the assistant could not answer right now. Please try again.', 'eolas-chatbot' ) );
+		throw new Eolas_Chatbot_Visitor_Exception( __( 'Sorry, the assistant could not answer right now. Please try again.', 'eolas-cloud-chatbot' ) );
 	}
 
 	/** Log to the PHP error log when WP_DEBUG is on. */
 	public static function log( $text ) {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( '[Eolas Chatbot] ' . $text ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( '[Eolas Cloud Chatbot] ' . $text ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
 	}
 }

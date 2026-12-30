@@ -1,6 +1,6 @@
 <?php
 /**
- * Removes the plugin's settings. Conversations live in the Eolas workflow's Files and are not touched.
+ * Removes the plugin's settings. Conversations live in the Eolas Cloud workflow's Files and are not touched.
  *
  * @package Eolas_Chatbot
  */

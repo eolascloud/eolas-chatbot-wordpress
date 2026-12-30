@@ -431,7 +431,7 @@ class Eolas_Chatbot_Knowledge {
 	private static function guard_ajax() {
 		check_ajax_referer( 'eolas_chatbot_test', 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Not allowed.', 'eolas-chatbot' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Not allowed.', 'eolas-cloud-chatbot' ) ), 403 );
 		}
 	}
 
@@ -721,13 +721,13 @@ class Eolas_Chatbot_Knowledge {
 			return array();
 		}
 		$items   = array();
-		$heading = __( 'Business notes', 'eolas-chatbot' );
+		$heading = __( 'Business notes', 'eolas-cloud-chatbot' );
 		$link    = '';
 		$buffer  = array();
 		$flush   = function () use ( &$items, &$buffer, &$heading, &$link ) {
 			$body = trim( implode( "\n", $buffer ) );
 			if ( '' !== $body ) {
-				$items[ 'n:' . count( $items ) ] = self::virtual_item( 'n:' . count( $items ), $heading, __( 'Business notes', 'eolas-chatbot' ), $body, $link );
+				$items[ 'n:' . count( $items ) ] = self::virtual_item( 'n:' . count( $items ), $heading, __( 'Business notes', 'eolas-cloud-chatbot' ), $body, $link );
 			}
 			$buffer = array();
 		};
@@ -768,8 +768,8 @@ class Eolas_Chatbot_Knowledge {
 		$items = $items + self::note_items( $settings );
 		$store = Eolas_Chatbot_Integrations::site_facts( Eolas_Chatbot_Integrations::enabled( $settings ) );
 		if ( $store ) {
-			$store_title         = __( 'Store information: shipping, delivery, payment, currency, store pages', 'eolas-chatbot' );
-			$items['s:store']    = self::virtual_item( 's:store', $store_title, __( 'Store', 'eolas-chatbot' ), $store );
+			$store_title         = __( 'Store information: shipping, delivery, payment, currency, store pages', 'eolas-cloud-chatbot' );
+			$items['s:store']    = self::virtual_item( 's:store', $store_title, __( 'Store', 'eolas-cloud-chatbot' ), $store );
 		}
 		return $items;
 	}
@@ -918,8 +918,8 @@ class Eolas_Chatbot_Knowledge {
 				$map[] = $item['title'] . ': ' . $item['url'];
 			}
 		}
-		return __( 'Nothing on the site matches that search.', 'eolas-chatbot' )
-			. ( $map ? "\n" . __( 'Pages and categories on the site:', 'eolas-chatbot' ) . "\n" . implode( "\n", $map ) : '' );
+		return __( 'Nothing on the site matches that search.', 'eolas-cloud-chatbot' )
+			. ( $map ? "\n" . __( 'Pages and categories on the site:', 'eolas-cloud-chatbot' ) . "\n" . implode( "\n", $map ) : '' );
 	}
 
 	/** The indexed entry for a page, if it is in the index and not excluded. */

@@ -7,7 +7,7 @@ defined('ABSPATH') || exit;
 /** Signs what lets somebody connect to a workflow. Only use it on your server: it needs the secret. */
 class Token
 {
-    /** Eolas refuses tokens that live longer than this many seconds. */
+    /** Eolas Cloud refuses tokens that live longer than this many seconds. */
     const MAX_TTL = 3600;
 
     /**

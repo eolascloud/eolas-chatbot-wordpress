@@ -4,10 +4,10 @@
 
 | Path | What it is |
 |---|---|
-| `plugin/eolas-chatbot/` | The WordPress plugin: PHP and plain JavaScript, with no build step |
+| `plugin/eolas-cloud-chatbot/` | The WordPress plugin: PHP and plain JavaScript, with no build step |
 | `workflow/` | The workflow: `workflow.json`, plus one `.js` file per Code step |
 | `files/knowledge.md` | The workflow's knowledge file |
-| `eolas-chatbot.zip`, `WordPress Chatbot.eworkflow` | The two files people install, made by `build.py` |
+| `eolas-cloud-chatbot.zip`, `WordPress Chatbot.eworkflow` | The two files people install, made by `build.py` |
 | `docs/` | These guides, with their images and video |
 
 ## Build
@@ -21,12 +21,12 @@ This needs only Python 3. It writes both files, and an unchanged source always g
 To work on the plugin, link it into a local WordPress site:
 
 ```bash
-ln -s "$PWD/plugin/eolas-chatbot" /path/to/wordpress/wp-content/plugins/eolas-chatbot
+ln -s "$PWD/plugin/eolas-cloud-chatbot" /path/to/wordpress/wp-content/plugins/eolas-cloud-chatbot
 ```
 
 ## The two SDKs
 
-The plugin talks to Eolas with the Eolas workflow SDKs. Both come with it, so there is nothing to install.
+The plugin talks to Eolas Cloud with the Eolas Cloud workflow SDKs. Both come with it, so there is nothing to install.
 
 | SDK | Runs in | Does | In the plugin |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Don't edit the copies: change the [PHP SDK](https://github.com/eolascloud/workfl
 sequenceDiagram
     participant B as Visitor's browser
     participant W as WordPress (PHP)
-    participant E as Eolas workflow
+    participant E as Eolas Cloud workflow
     B->>W: POST /chat (message or recording)
     W->>E: WebSocket: start a run
     E-->>W: search_site("cat safe plants")
@@ -55,13 +55,13 @@ sequenceDiagram
     W-->>B: One JSON event per line
 ```
 
-**Live calls** need sound in both directions at once, so the browser connects to Eolas itself. WordPress first signs a one-time token for that exact call: it starts one run, with the settings WordPress chose, and never reaches another visitor's (the `once` scope).
+**Live calls** need sound in both directions at once, so the browser connects to Eolas Cloud itself. WordPress first signs a one-time token for that exact call: it starts one run, with the settings WordPress chose, and never reaches another visitor's (the `once` scope).
 
 ```mermaid
 sequenceDiagram
     participant B as Visitor's browser
     participant W as WordPress (PHP)
-    participant E as Eolas workflow
+    participant E as Eolas Cloud workflow
     B->>W: POST /call
     W-->>B: Address, one-time token, encrypted settings
     B->>E: WebSocket: live audio
@@ -72,7 +72,7 @@ sequenceDiagram
     B-->>E: Matching entries
 ```
 
-The call's settings pass through the browser encrypted (AES-256-GCM, with a key made from your private key), and the token is signed over them. The browser can't read or change them, and Eolas only sends it the sound, the transcript and the searches, not the prompt or the results of other steps. The assistant itself can still be talked into repeating what it was told, so don't put secrets in its instructions.
+The call's settings pass through the browser encrypted (AES-256-GCM, with a key made from your private key), and the token is signed over them. The browser can't read or change them, and Eolas Cloud only sends it the sound, the transcript and the searches, not the prompt or the results of other steps. The assistant itself can still be talked into repeating what it was told, so don't put secrets in its instructions.
 
 ## REST API
 
@@ -153,7 +153,7 @@ add_filter( 'eolas_chatbot_client_ip', function ( $ip ) {
 
 ## Daily clean-up
 
-The WP-Cron event `eolas_chatbot_cleanup` runs once a day while **Delete conversations in Eolas after** isn't 0. It starts a run with the inputs `cleanup` (`true`) and `retention_days`, which goes straight to the workflow's **Delete old chats** step. To run it now with WP-CLI:
+The WP-Cron event `eolas_chatbot_cleanup` runs once a day while **Delete conversations in Eolas Cloud after** isn't 0. It starts a run with the inputs `cleanup` (`true`) and `retention_days`, which goes straight to the workflow's **Delete old chats** step. To run it now with WP-CLI:
 
 ```bash
 wp cron event run eolas_chatbot_cleanup

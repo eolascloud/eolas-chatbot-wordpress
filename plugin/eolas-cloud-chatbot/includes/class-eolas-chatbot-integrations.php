@@ -5,7 +5,7 @@
  * Calendar, Easy Digital Downloads, and WPML/Polylang languages.
  *
  * Every integration is detected at runtime and can be switched off in
- * Settings → Eolas Chatbot → Site knowledge.
+ * Settings → Eolas Cloud Chatbot → Site knowledge.
  *
  * @package Eolas_Chatbot
  */
@@ -19,32 +19,32 @@ class Eolas_Chatbot_Integrations {
 		$all = array(
 			'woocommerce' => array(
 				'WooCommerce',
-				__( 'Product prices, sales, stock, SKUs, attributes, variations and ratings; store address, shipping zones and costs, payment methods and store pages. Hidden products are never indexed.', 'eolas-chatbot' ),
+				__( 'Product prices, sales, stock, SKUs, attributes, variations and ratings; store address, shipping zones and costs, payment methods and store pages. Hidden products are never indexed.', 'eolas-cloud-chatbot' ),
 				class_exists( 'WooCommerce' ),
 			),
 			'seo'         => array(
-				self::seo_plugin_name() ? self::seo_plugin_name() : __( 'SEO plugin', 'eolas-chatbot' ),
-				__( 'Uses each page\'s meta description as its summary and skips pages set to noindex.', 'eolas-chatbot' ),
+				self::seo_plugin_name() ? self::seo_plugin_name() : __( 'SEO plugin', 'eolas-cloud-chatbot' ),
+				__( 'Uses each page\'s meta description as its summary and skips pages set to noindex.', 'eolas-cloud-chatbot' ),
 				(bool) self::seo_plugin_name(),
 			),
 			'acf'         => array(
 				'Advanced Custom Fields',
-				__( 'Adds custom fields to each entry. Reading pages as visitors see them only adds values shown on the page; Editor content only adds every field, so switch this off if some are private.', 'eolas-chatbot' ),
+				__( 'Adds custom fields to each entry. Reading pages as visitors see them only adds values shown on the page; Editor content only adds every field, so switch this off if some are private.', 'eolas-cloud-chatbot' ),
 				function_exists( 'get_field_objects' ),
 			),
 			'events'      => array(
 				'The Events Calendar',
-				__( 'Adds event dates, venue and cost.', 'eolas-chatbot' ),
+				__( 'Adds event dates, venue and cost.', 'eolas-cloud-chatbot' ),
 				function_exists( 'tribe_get_start_date' ),
 			),
 			'edd'         => array(
 				'Easy Digital Downloads',
-				__( 'Adds download prices.', 'eolas-chatbot' ),
+				__( 'Adds download prices.', 'eolas-cloud-chatbot' ),
 				function_exists( 'edd_get_download_price' ),
 			),
 			'language'    => array(
 				function_exists( 'pll_get_post_language' ) ? 'Polylang' : 'WPML',
-				__( 'Tags each entry with its language so the assistant links pages in the visitor\'s language.', 'eolas-chatbot' ),
+				__( 'Tags each entry with its language so the assistant links pages in the visitor\'s language.', 'eolas-cloud-chatbot' ),
 				function_exists( 'pll_get_post_language' ) || defined( 'ICL_SITEPRESS_VERSION' ),
 			),
 		);
@@ -340,7 +340,7 @@ class Eolas_Chatbot_Integrations {
 		if ( class_exists( 'WC_Shipping_Zones' ) ) {
 			$zones   = WC_Shipping_Zones::get_zones();
 			$zones[] = array(
-				'zone_name'               => __( 'Everywhere else', 'eolas-chatbot' ),
+				'zone_name'               => __( 'Everywhere else', 'eolas-cloud-chatbot' ),
 				'formatted_zone_location' => '',
 				'shipping_methods'        => ( new WC_Shipping_Zone( 0 ) )->get_shipping_methods( true ),
 			);
@@ -361,7 +361,7 @@ class Eolas_Chatbot_Integrations {
 					$methods[] = $text;
 				}
 				$where = trim( $zone['zone_name'] . ( ! empty( $zone['formatted_zone_location'] ) && $zone['formatted_zone_location'] !== $zone['zone_name'] ? ' (' . wp_strip_all_tags( $zone['formatted_zone_location'] ) . ')' : '' ) );
-				$lines[] = 'Shipping to ' . $where . ': ' . ( $methods ? implode( ', ', $methods ) : __( 'not available', 'eolas-chatbot' ) );
+				$lines[] = 'Shipping to ' . $where . ': ' . ( $methods ? implode( ', ', $methods ) : __( 'not available', 'eolas-cloud-chatbot' ) );
 			}
 		}
 		if ( WC()->payment_gateways() ) {

@@ -68,27 +68,27 @@ class Eolas_Chatbot_Rest {
 	private static function guard( WP_REST_Request $request, array $settings, $bucket = '', $factor = 1 ) {
 		$client = new Eolas_Chatbot_Client( $settings );
 		if ( ! $client->is_configured() ) {
-			return new WP_Error( 'eolas_not_configured', __( 'The chat is not available right now.', 'eolas-chatbot' ), array( 'status' => 503 ) );
+			return new WP_Error( 'eolas_not_configured', __( 'The chat is not available right now.', 'eolas-cloud-chatbot' ), array( 'status' => 503 ) );
 		}
 		// Browsers always send Origin on cross-site POSTs: refuse other sites using this endpoint.
 		$origin = $request->get_header( 'origin' );
 		if ( $origin && ! self::same_site( $origin ) ) {
-			return new WP_Error( 'eolas_forbidden', __( 'Not allowed.', 'eolas-chatbot' ), array( 'status' => 403 ) );
+			return new WP_Error( 'eolas_forbidden', __( 'Not allowed.', 'eolas-cloud-chatbot' ), array( 'status' => 403 ) );
 		}
 		$session = (string) $request->get_param( 'session_id' );
 		if ( ! preg_match( '/^[A-Za-z0-9_-]{16,64}$/D', $session ) ) {
-			return new WP_Error( 'eolas_bad_session', __( 'Please reload the page and try again.', 'eolas-chatbot' ), array( 'status' => 400 ) );
+			return new WP_Error( 'eolas_bad_session', __( 'Please reload the page and try again.', 'eolas-cloud-chatbot' ), array( 'status' => 400 ) );
 		}
 		$limit = (int) ceil( (int) $settings['rate_limit'] * $factor );
 		if ( $limit > 0 && self::count_request( $bucket . substr( wp_hash( self::visitor() ), 0, 20 ), 10 * MINUTE_IN_SECONDS ) > $limit ) {
-			return new WP_Error( 'eolas_rate_limited', __( 'You\'re sending messages too quickly. Please wait a few minutes.', 'eolas-chatbot' ), array( 'status' => 429 ) );
+			return new WP_Error( 'eolas_rate_limited', __( 'You\'re sending messages too quickly. Please wait a few minutes.', 'eolas-cloud-chatbot' ), array( 'status' => 429 ) );
 		}
 		// All visitors together, so an attacker with many addresses can't spend the owner's credits.
 		// Counted last: refused requests don't use it up. Searches start no run and cost nothing.
 		$limit = 's_' === $bucket ? 0 : (int) ceil( (int) $settings['site_limit'] * $factor );
 		if ( $limit > 0 && self::count_request( $bucket . 'site', HOUR_IN_SECONDS ) > $limit ) {
 			Eolas_Chatbot_Client::log( 'The hourly limit for the whole site was reached.' );
-			return new WP_Error( 'eolas_busy', __( 'The chat is very busy right now. Please try again later.', 'eolas-chatbot' ), array( 'status' => 429 ) );
+			return new WP_Error( 'eolas_busy', __( 'The chat is very busy right now. Please try again later.', 'eolas-cloud-chatbot' ), array( 'status' => 429 ) );
 		}
 		return $client;
 	}
@@ -240,13 +240,13 @@ class Eolas_Chatbot_Rest {
 		$b64     = (string) $request->get_param( 'audio' );
 		if ( '' !== $b64 ) {
 			if ( ! $settings['voice_input'] ) {
-				return new WP_Error( 'eolas_no_voice', __( 'Voice messages are turned off.', 'eolas-chatbot' ), array( 'status' => 400 ) );
+				return new WP_Error( 'eolas_no_voice', __( 'Voice messages are turned off.', 'eolas-cloud-chatbot' ), array( 'status' => 400 ) );
 			}
 			$mime = strtolower( trim( explode( ';', (string) $request->get_param( 'mime' ) )[0] ) );
 			// About 12 KB of base64 per second of Opus; allow generously for other codecs.
 			$max = 300000 + (int) $settings['max_recording'] * 80000;
 			if ( ! in_array( $mime, self::AUDIO_TYPES, true ) || strlen( $b64 ) > $max || ! preg_match( '/^[A-Za-z0-9+\/]+={0,2}$/D', $b64 ) ) {
-				return new WP_Error( 'eolas_bad_audio', __( 'That recording could not be used. Please try again.', 'eolas-chatbot' ), array( 'status' => 400 ) );
+				return new WP_Error( 'eolas_bad_audio', __( 'That recording could not be used. Please try again.', 'eolas-cloud-chatbot' ), array( 'status' => 400 ) );
 			}
 			$audio = array(
 				'data' => $b64,
@@ -256,11 +256,11 @@ class Eolas_Chatbot_Rest {
 		} else {
 			$message = trim( sanitize_textarea_field( (string) $request->get_param( 'message' ) ) );
 			if ( '' === $message ) {
-				return new WP_Error( 'eolas_empty', __( 'Please type a message.', 'eolas-chatbot' ), array( 'status' => 400 ) );
+				return new WP_Error( 'eolas_empty', __( 'Please type a message.', 'eolas-cloud-chatbot' ), array( 'status' => 400 ) );
 			}
 			if ( mb_strlen( $message ) > (int) $settings['max_length'] ) {
 				/* translators: %d: maximum characters */
-				return new WP_Error( 'eolas_too_long', sprintf( __( 'Please keep messages under %d characters.', 'eolas-chatbot' ), (int) $settings['max_length'] ), array( 'status' => 400 ) );
+				return new WP_Error( 'eolas_too_long', sprintf( __( 'Please keep messages under %d characters.', 'eolas-cloud-chatbot' ), (int) $settings['max_length'] ), array( 'status' => 400 ) );
 			}
 			$mode = 'text';
 		}
@@ -288,7 +288,7 @@ class Eolas_Chatbot_Rest {
 			if ( 'aborted' !== $e->getMessage() ) {
 				Eolas_Chatbot_Client::log( $e->getMessage() );
 				// Connection problems name the server and the keys: visitors get a plain message, the owner "Test connection" and the log.
-				$message = $e instanceof Eolas_Chatbot_Visitor_Exception ? $e->getMessage() : __( 'Sorry, the assistant could not answer right now. Please try again.', 'eolas-chatbot' );
+				$message = $e instanceof Eolas_Chatbot_Visitor_Exception ? $e->getMessage() : __( 'Sorry, the assistant could not answer right now. Please try again.', 'eolas-cloud-chatbot' );
 				echo wp_json_encode( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					array(
 						'type'    => 'error',
@@ -305,14 +305,14 @@ class Eolas_Chatbot_Rest {
 	public static function call( WP_REST_Request $request ) {
 		$settings = Eolas_Chatbot::settings();
 		if ( empty( $settings['live_calls'] ) ) {
-			return new WP_Error( 'eolas_no_calls', __( 'Live calls are turned off.', 'eolas-chatbot' ), array( 'status' => 400 ) );
+			return new WP_Error( 'eolas_no_calls', __( 'Live calls are turned off.', 'eolas-cloud-chatbot' ), array( 'status' => 400 ) );
 		}
 		// A call can last minutes, so each visitor gets a fifth as many calls as messages.
 		$client = self::guard( $request, $settings, 'c_', 0.2 );
 		if ( is_wp_error( $client ) ) {
 			return $client;
 		}
-		$failed  = new WP_Error( 'eolas_call_failed', __( 'The call could not be started. Please try again later.', 'eolas-chatbot' ), array( 'status' => 503 ) );
+		$failed  = new WP_Error( 'eolas_call_failed', __( 'The call could not be started. Please try again later.', 'eolas-cloud-chatbot' ), array( 'status' => 503 ) );
 		$support = $client->support();
 		if ( ! $support || ! $support['once'] ) {
 			return $failed; // Unreachable, or it can't keep the assistant's instructions from the caller.
@@ -335,7 +335,7 @@ class Eolas_Chatbot_Rest {
 	public static function search( WP_REST_Request $request ) {
 		$settings = Eolas_Chatbot::settings();
 		if ( empty( $settings['live_calls'] ) || empty( $settings['index_enabled'] ) ) {
-			return new WP_Error( 'eolas_no_search', __( 'Site search is not available.', 'eolas-chatbot' ), array( 'status' => 400 ) );
+			return new WP_Error( 'eolas_no_search', __( 'Site search is not available.', 'eolas-cloud-chatbot' ), array( 'status' => 400 ) );
 		}
 		$client = self::guard( $request, $settings, 's_', 4 );
 		if ( is_wp_error( $client ) ) {

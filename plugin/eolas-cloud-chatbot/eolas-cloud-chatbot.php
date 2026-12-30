@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name:       Eolas Chatbot
+ * Plugin Name:       Eolas Cloud Chatbot
  * Plugin URI:        https://eolas.cloud
- * Description:       A fully customizable text and voice chatbot for your site, powered by an Eolas workflow.
+ * Description:       A fully customizable text and voice chatbot for your site, powered by an Eolas Cloud workflow.
  * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Eolas
+ * Author:            Eolas Cloud
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       eolas-chatbot
+ * Text Domain:       eolas-cloud-chatbot
  *
  * @package Eolas_Chatbot
  */
@@ -21,7 +21,7 @@ define( 'EOLAS_CHATBOT_FILE', __FILE__ );
 define( 'EOLAS_CHATBOT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EOLAS_CHATBOT_URL', plugin_dir_url( __FILE__ ) );
 
-// The Eolas workflow SDK for PHP, under its own namespace so it never clashes with another plugin's copy.
+// The Eolas Cloud workflow SDK for PHP, under its own namespace so it never clashes with another plugin's copy.
 spl_autoload_register(
 	function ( $class_name ) {
 		$prefix = 'EolasChatbot\\WorkflowSdk\\';
@@ -44,9 +44,12 @@ final class Eolas_Chatbot {
 
 	const OPTION = 'eolas_chatbot_settings';
 
-	/** The daily task that deletes old conversations in Eolas, and the option with its last result. */
+	/** The daily task that deletes old conversations in Eolas Cloud, and the option with its last result. */
 	const CLEANUP_HOOK   = 'eolas_chatbot_cleanup';
 	const CLEANUP_OPTION = 'eolas_chatbot_last_cleanup';
+
+	/** The plugin's file when it was called "Eolas Chatbot". Both use the same settings. */
+	const OLD_PLUGIN = 'eolas-chatbot/eolas-chatbot.php';
 
 	/** Eolas Cloud's workflow server. */
 	const CLOUD_URL = 'https://api.eolas.cloud';
@@ -62,8 +65,8 @@ final class Eolas_Chatbot {
 			'timeout'          => 90,
 
 			// Assistant.
-			'bot_name'         => __( 'Assistant', 'eolas-chatbot' ),
-			'instructions'     => __( 'You help visitors of this website find products, information and answers. Be friendly, clear and honest.', 'eolas-chatbot' ),
+			'bot_name'         => __( 'Assistant', 'eolas-cloud-chatbot' ),
+			'instructions'     => __( 'You help visitors of this website find products, information and answers. Be friendly, clear and honest.', 'eolas-cloud-chatbot' ),
 			'knowledge'        => '',
 			'knowledge_mode'   => 'search',
 			'contact'          => '',
@@ -71,9 +74,9 @@ final class Eolas_Chatbot {
 			'reply_length'     => 'medium',
 			'history_turns'    => 12,
 			'include_page'     => 1,
-			'welcome_message'  => __( 'Hi there! 👋 How can I help you today?', 'eolas-chatbot' ),
+			'welcome_message'  => __( 'Hi there! 👋 How can I help you today?', 'eolas-cloud-chatbot' ),
 			'suggestions'      => '',
-			'placeholder'      => __( 'Type your message…', 'eolas-chatbot' ),
+			'placeholder'      => __( 'Type your message…', 'eolas-cloud-chatbot' ),
 
 			// Appearance.
 			'display'          => 'floating',
@@ -93,7 +96,7 @@ final class Eolas_Chatbot {
 			'allow_expand'     => 1,
 			'header_style'     => 'solid',
 			'header_title'     => '',
-			'header_subtitle'  => __( 'Usually replies in a few seconds', 'eolas-chatbot' ),
+			'header_subtitle'  => __( 'Usually replies in a few seconds', 'eolas-cloud-chatbot' ),
 			'show_status_dot'  => 1,
 			'avatar_url'       => '',
 			'avatar_shape'     => 'circle',
@@ -129,7 +132,7 @@ final class Eolas_Chatbot {
 			'tts_provider'     => 'openai',
 			'tts_voice'        => 'coral',
 			'tts_model'        => 'gpt-4o-mini-tts',
-			'tts_instructions' => __( 'Warm, friendly and clear, like a helpful shop assistant.', 'eolas-chatbot' ),
+			'tts_instructions' => __( 'Warm, friendly and clear, like a helpful shop assistant.', 'eolas-cloud-chatbot' ),
 			'max_recording'    => 60,
 			'live_calls'       => 1,
 			'call_max_minutes' => 10,
@@ -157,7 +160,7 @@ final class Eolas_Chatbot {
 			'remember_chat'    => 1,
 			'retention_days'   => 30,
 			'require_consent'  => 0,
-			'consent_text'     => __( 'I agree that my messages are processed to answer my questions.', 'eolas-chatbot' ),
+			'consent_text'     => __( 'I agree that my messages are processed to answer my questions.', 'eolas-cloud-chatbot' ),
 			'privacy_notice'   => '',
 		);
 	}
@@ -179,9 +182,32 @@ final class Eolas_Chatbot {
 		Eolas_Chatbot_Frontend::init();
 		add_action( self::CLEANUP_HOOK, array( __CLASS__, 'clean_up' ) );
 		add_action( 'init', array( __CLASS__, 'schedule_cleanup' ) );
+		add_action( 'pre_uninstall_plugin', array( __CLASS__, 'keep_settings' ) );
 	}
 
-	/** Whether old conversations should be deleted: "Delete conversations in Eolas after" isn't 0. */
+	/** Deleting the old copy ("Eolas Chatbot") runs its uninstall.php, which deletes the settings this one uses: put them back. */
+	public static function keep_settings( $plugin ) {
+		if ( self::OLD_PLUGIN !== $plugin ) {
+			return;
+		}
+		$kept = array();
+		foreach ( array( self::OPTION, self::CLEANUP_OPTION, 'eolas_chatbot_index', 'eolas_chatbot_index_new', 'eolas_chatbot_exclude' ) as $name ) {
+			$value = get_option( $name, null );
+			if ( null !== $value ) {
+				$kept[ $name ] = $value;
+			}
+		}
+		add_action(
+			'shutdown',
+			function () use ( $kept ) {
+				foreach ( $kept as $name => $value ) {
+					update_option( $name, $value, false );
+				}
+			}
+		);
+	}
+
+	/** Whether old conversations should be deleted: "Delete conversations in Eolas Cloud after" isn't 0. */
 	private static function wants_cleanup( array $settings ) {
 		return (int) $settings['retention_days'] > 0 && ( new Eolas_Chatbot_Client( $settings ) )->is_configured();
 	}
@@ -212,7 +238,7 @@ final class Eolas_Chatbot {
 		try {
 			$result['deleted'] = ( new Eolas_Chatbot_Client( $settings ) )->clean_up( (int) $settings['retention_days'] );
 		} catch ( Exception $e ) {
-			$result['error'] = $e->getMessage() ? $e->getMessage() : __( 'The run failed. Open it in Eolas to see why.', 'eolas-chatbot' );
+			$result['error'] = $e->getMessage() ? $e->getMessage() : __( 'The run failed. Open it in Eolas Cloud to see why.', 'eolas-cloud-chatbot' );
 		}
 		update_option( self::CLEANUP_OPTION, $result, false );
 	}

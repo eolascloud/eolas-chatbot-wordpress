@@ -1,8 +1,8 @@
-"""Builds "WordPress Chatbot.eworkflow" and the plugin zip "eolas-chatbot.zip" (python3 build.py).
+"""Builds "WordPress Chatbot.eworkflow" and the plugin zip "eolas-cloud-chatbot.zip" (python3 build.py).
 
 The .eworkflow is a zip: workflow/ (workflow.json + one file per Code/Terminal node) and files/ (the
 workspace: knowledge.md). Run artefacts, caches and node_modules are left
-out. Inside the Eolas repository the result is also checked with the server's own reader, the same
+out. Inside the Eolas Cloud repository the result is also checked with the server's own reader, the same
 code that runs on import; on its own, this folder only needs Python 3.
 """
 import io
@@ -42,14 +42,14 @@ def build() -> bytes:
     return buf.getvalue()
 
 
-SDKS = {  # both Eolas SDKs, copied into the plugin when their folders are next to this one
+SDKS = {  # both Eolas Cloud SDKs, copied into the plugin when their folders are next to this one
     "workflow-sdk/index.js": "assets/vendor/eolas-workflow-sdk.js",
     "workflow-sdk-php/LICENSE": "includes/vendor/eolas-workflow-sdk/LICENSE",
 }
 
 
 def copy_sdks() -> None:
-    plugin = HERE / "plugin/eolas-chatbot"
+    plugin = HERE / "plugin/eolas-cloud-chatbot"
     sources = [(HERE.parent / a, plugin / b) for a, b in SDKS.items()]
     sources += [(p, plugin / "includes/vendor/eolas-workflow-sdk" / p.name) for p in (HERE.parent / "workflow-sdk-php/src").glob("*.php")]
     for source, copy in sources:
@@ -61,15 +61,15 @@ def copy_sdks() -> None:
             copy.write_text(data)
 
 
-PLUGIN_ZIP = HERE / "eolas-chatbot.zip"
+PLUGIN_ZIP = HERE / "eolas-cloud-chatbot.zip"
 
 
 def build_plugin() -> bytes:
-    """The WordPress plugin as an uploadable zip (eolas-chatbot/...)."""
+    """The WordPress plugin as an uploadable zip (eolas-cloud-chatbot/...)."""
     root = HERE / "plugin"
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        for path in sorted((root / "eolas-chatbot").rglob("*")):
+        for path in sorted((root / "eolas-cloud-chatbot").rglob("*")):
             if wanted(path, root):
                 add(zf, path.relative_to(root).as_posix(), path.read_bytes())
     return buf.getvalue()
@@ -78,7 +78,7 @@ def build_plugin() -> bytes:
 def check(data: bytes) -> None:
     server = HERE.parent / "server"
     if not (server / "workflow_package.py").is_file():
-        print("Eolas server code not found next to this folder: skipped the import check")
+        print("Eolas Cloud server code not found next to this folder: skipped the import check")
         return
     sys.path.insert(0, str(server))
     import workflow_package  # the server's importer
