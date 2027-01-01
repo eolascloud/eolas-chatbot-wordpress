@@ -13,7 +13,7 @@ defined('ABSPATH') || exit;
  */
 class Client
 {
-    const VERSION = '1.0.0';
+    const VERSION = '1.0.1';
 
     /** @var array{workflowId: int, title: string, inputSchema: array, tokenScopes: string[]}|null Set by connect(). */
     public $info = null;
