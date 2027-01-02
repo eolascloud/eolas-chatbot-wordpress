@@ -1,6 +1,6 @@
 # The workflow
 
-**WordPress Chatbot** is the workflow behind the plugin. Each message a visitor sends is one run, and a live call is one run from start to finish. Once a day, a short run without AI deletes old conversations.
+[**WordPress Chatbot**](https://eolas.cloud/templates/wordpress-chatbot) is the workflow behind the plugin, a free template in Eolas Cloud. Each message a visitor sends is one run, and a live call is one run from start to finish. Once a day, a short run without AI deletes old conversations.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/workflow-dark.webp">
@@ -89,4 +89,6 @@ To answer a request to delete someone's data, find their conversation in `chats/
 
 ## Update to a newer version
 
-Import the new `.eworkflow` file. It's added as a separate workflow, so your current one keeps working. Copy over any changes you made, press **Generate Keys** on its **Connect** node, and paste the new keys into the plugin. Conversations stay with the old workflow.
+The workflow is a [template in Eolas Cloud](https://eolas.cloud/templates/wordpress-chatbot). When there's a new version, the app offers it on the workflow you made from the template. Your keys and conversations stay.
+
+Did you import it from a file, before it was a template? Press **New workflow** and choose **WordPress Chatbot**. It's added next to your current one, which keeps working. Copy over any changes you made, press **Generate Keys** on its **Connect** step, and paste the new keys into the plugin. Conversations stay with the old workflow.

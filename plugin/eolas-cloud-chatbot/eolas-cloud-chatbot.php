@@ -3,7 +3,7 @@
  * Plugin Name:       Eolas Cloud Chatbot
  * Plugin URI:        https://eolas.cloud
  * Description:       A fully customizable text and voice chatbot for your site, powered by an Eolas Cloud workflow.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Eolas Cloud
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EOLAS_CHATBOT_VERSION', '1.0.3' );
+define( 'EOLAS_CHATBOT_VERSION', '1.0.4' );
 define( 'EOLAS_CHATBOT_FILE', __FILE__ );
 define( 'EOLAS_CHATBOT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EOLAS_CHATBOT_URL', plugin_dir_url( __FILE__ ) );

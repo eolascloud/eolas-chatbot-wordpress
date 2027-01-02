@@ -72,7 +72,7 @@ Your site reached **Messages for the whole site**: 500 messages or 100 calls in 
 Look under **Behaviour & privacy → Delete conversations in Eolas Cloud after**. It shows when the last clean-up ran, and why it failed if it did.
 
 - **There's no last clean-up, or it was days ago.** The clean-up uses WP-Cron, which runs when someone visits your site. If it's disabled, or your site has very few visits, set up a real cron job.
-- **"This version of the workflow can't do it."** Import the new `WordPress Chatbot.eworkflow`, press **Generate Keys** on its **Connect** step and paste the new keys into the plugin.
+- **"This version of the workflow can't do it."** In Eolas Cloud, press **New workflow** and choose **WordPress Chatbot**. Then press **Generate Keys** on its **Connect** step and paste the new keys into the plugin.
 
 ## Scanning stops with an error
 

@@ -193,7 +193,7 @@ class Eolas_Chatbot_Client {
 		try {
 			if ( ! $eolas->hasInput( 'cleanup' ) ) {
 				// An older workflow would answer this run as if it were a visitor's message.
-				throw new Exception( __( 'This version of the workflow can\'t do it. Import the new "WordPress Chatbot.eworkflow" and use its keys.', 'eolas-cloud-chatbot' ) );
+				throw new Exception( __( 'This version of the workflow can\'t do it. In Eolas Cloud, press New workflow, choose WordPress Chatbot and use its keys.', 'eolas-cloud-chatbot' ) );
 			}
 			$result = $eolas->runAndWait(
 				array(

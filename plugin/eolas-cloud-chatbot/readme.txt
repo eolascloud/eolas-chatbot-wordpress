@@ -4,7 +4,7 @@ Tags: chatbot, ai, woocommerce, voice, customer support
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,8 +42,8 @@ The answers come from the **WordPress Chatbot** workflow running in your Eolas C
 You need an [Eolas Cloud account](https://eolas.cloud/account#signup). There is a free plan; messages and calls use credits from your [Eolas Cloud plan](https://eolas.cloud/#pricing).
 
 1. Install and activate this plugin.
-2. Download the workflow that answers your visitors: [WordPress Chatbot.eworkflow](https://github.com/eolascloud/eolas-chatbot-wordpress/raw/main/WordPress%20Chatbot.eworkflow).
-3. In [Eolas Cloud](https://app.eolas.cloud), go to Workflows → Import and choose that file. Open its Connect node and press Generate Keys. Copy both keys now: the secret key is shown only once.
+2. In [Eolas Cloud](https://app.eolas.cloud), press New workflow and choose [WordPress Chatbot](https://eolas.cloud/templates/wordpress-chatbot), the workflow that answers your visitors.
+3. Open its Connect step and press Generate Keys. Copy both keys now: the secret key is shown only once.
 4. In WordPress, go to Settings → Eolas Cloud Chatbot. Paste the public key, and paste the secret key into Private key. Press Test connection, then Save changes.
 5. Open the Site knowledge tab and press Scan website, so the assistant can look things up on your site.
 
@@ -99,6 +99,9 @@ Everything in the plugin is readable source; nothing is minified or compiled. It
 8. Settings: colours and theme, with a live preview
 
 == Changelog ==
+
+= 1.0.4 =
+* The workflow that answers your visitors is now a free template in Eolas Cloud: press New workflow and choose WordPress Chatbot. There is no file to download and import any more. Connected already? Nothing changes for you.
 
 = 1.0.3 =
 * The plugin is now called Eolas Cloud Chatbot and has a new folder, `eolas-cloud-chatbot`. WordPress sees it as another plugin: switch the old one off and this one on, then delete the old one. Your settings are kept.

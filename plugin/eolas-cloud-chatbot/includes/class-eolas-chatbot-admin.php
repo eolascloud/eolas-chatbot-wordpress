@@ -39,7 +39,7 @@ class Eolas_Chatbot_Admin {
 	/** Cards inside each tab: id => [tab, title, description]. */
 	public static function sections() {
 		return array(
-			'workflow'     => array( 'connection', __( 'Eolas Cloud workflow', 'eolas-cloud-chatbot' ), __( 'Import <code>WordPress Chatbot.eworkflow</code> into Eolas Cloud, open its <strong>Connect</strong> node and press <em>Generate Keys</em>. All three values are required.', 'eolas-cloud-chatbot' ) ),
+			'workflow'     => array( 'connection', __( 'Eolas Cloud workflow', 'eolas-cloud-chatbot' ), __( 'In <a href="https://app.eolas.cloud" target="_blank" rel="noopener">Eolas Cloud</a>, press <strong>New workflow</strong> and choose <strong>WordPress Chatbot</strong> from the list. Open its <strong>Connect</strong> step and press <em>Generate Keys</em>. All three values are required.', 'eolas-cloud-chatbot' ) ),
 			'advanced'     => array( 'connection', __( 'Advanced', 'eolas-cloud-chatbot' ), '' ),
 			'personality'  => array( 'assistant', __( 'Personality', 'eolas-cloud-chatbot' ), __( 'Who the assistant is and how it talks.', 'eolas-cloud-chatbot' ) ),
 			'knowledge'    => array( 'assistant', __( 'Knowledge & memory', 'eolas-cloud-chatbot' ), __( 'What the assistant knows. It only states facts about your business that appear here, on your site (Site knowledge tab) or in the workflow\'s <code>knowledge.md</code>.', 'eolas-cloud-chatbot' ) ),
@@ -480,7 +480,7 @@ class Eolas_Chatbot_Admin {
 			wp_send_json_error(
 				array(
 					/* translators: 1: workflow title, 2: missing input names */
-					'message' => sprintf( __( 'Connected to "%1$s", but it is not the WordPress Chatbot workflow (missing inputs: %2$s). Import "WordPress Chatbot.eworkflow" into Eolas Cloud and use its Connect node.', 'eolas-cloud-chatbot' ), $result['title'], implode( ', ', $result['missing'] ) ),
+					'message' => sprintf( __( 'Connected to "%1$s", but it is not the WordPress Chatbot workflow (missing inputs: %2$s). In Eolas Cloud, press New workflow, choose WordPress Chatbot and use the keys of its Connect step.', 'eolas-cloud-chatbot' ), $result['title'], implode( ', ', $result['missing'] ) ),
 				)
 			);
 		}
@@ -488,8 +488,8 @@ class Eolas_Chatbot_Admin {
 			array(
 				/* translators: %s: workflow title */
 				'message' => sprintf( __( 'Connected to the Eolas Cloud workflow "%s". The chatbot is ready.', 'eolas-cloud-chatbot' ), $result['title'] )
-					. ( $result['search'] ? '' : ' ' . __( 'This is an older version of the workflow without site search, so site content is sent with every message and costs more credits. Import the new "WordPress Chatbot.eworkflow" and use its keys.', 'eolas-cloud-chatbot' ) )
-					. ( $result['cleanup'] || ! $result['search'] ? '' : ' ' . __( 'This is an older version of the workflow that can\'t delete old conversations by itself. Import the new "WordPress Chatbot.eworkflow" and use its keys.', 'eolas-cloud-chatbot' ) ),
+					. ( $result['search'] ? '' : ' ' . __( 'This is an older version of the workflow without site search, so site content is sent with every message and costs more credits. In Eolas Cloud, press New workflow, choose WordPress Chatbot and use its keys.', 'eolas-cloud-chatbot' ) )
+					. ( $result['cleanup'] || ! $result['search'] ? '' : ' ' . __( 'This is an older version of the workflow that can\'t delete old conversations by itself. In Eolas Cloud, press New workflow, choose WordPress Chatbot and use its keys.', 'eolas-cloud-chatbot' ) ),
 			)
 		);
 	}

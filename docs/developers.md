@@ -5,10 +5,10 @@
 | Path | What it is |
 |---|---|
 | `plugin/eolas-cloud-chatbot/` | The WordPress plugin: PHP and plain JavaScript, with no build step |
-| `workflow/` | The workflow: `workflow.json`, plus one `.js` file per Code step |
-| `files/knowledge.md` | The workflow's knowledge file |
-| `eolas-cloud-chatbot.zip`, `WordPress Chatbot.eworkflow` | The two files people install, made by `build.py` |
+| `eolas-cloud-chatbot.zip` | The plugin as people install it, made by `build.py` |
 | `docs/` | These guides, with their images and video |
+
+The workflow isn't in this repository. It's the [WordPress Chatbot template](https://eolas.cloud/templates/wordpress-chatbot) in Eolas Cloud, where you can read and change every step. That page also has it as a file.
 
 ## Build
 
@@ -16,7 +16,7 @@
 python3 build.py
 ```
 
-This needs only Python 3. It writes both files, and an unchanged source always gives identical ones.
+This needs only Python 3. It writes the zip, and an unchanged source always gives an identical one.
 
 To work on the plugin, link it into a local WordPress site:
 

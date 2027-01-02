@@ -53,12 +53,9 @@ However visitors reach it, the assistant replies in their language, unless you c
 
 You need a WordPress site and an [Eolas Cloud account](https://eolas.cloud/account#signup).
 
-**1. Download two files**
+**1. Download the plugin:** [**eolas-cloud-chatbot.zip**](eolas-cloud-chatbot.zip?raw=true)
 
-- [**eolas-cloud-chatbot.zip**](eolas-cloud-chatbot.zip?raw=true), the plugin
-- [**WordPress Chatbot.eworkflow**](WordPress%20Chatbot.eworkflow?raw=true), the workflow that answers
-
-**2. Import the workflow.** In [Eolas Cloud](https://app.eolas.cloud), go to **Workflows → Import** and choose the `.eworkflow` file. Open its **Connect** node and press **Generate Keys**. Copy the public key and the secret key now: the secret is shown only once.
+**2. Create the workflow that answers.** In [Eolas Cloud](https://app.eolas.cloud), press **New workflow** and choose [**WordPress Chatbot**](https://eolas.cloud/templates/wordpress-chatbot) from the list. Open its **Connect** step and press **Generate Keys**. Copy the public key and the secret key now: the secret is shown only once.
 
 **3. Install the plugin.** In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip and activate it.
 
@@ -195,7 +192,7 @@ Not unless you want it to. Turn on **Footer credit** under **Appearance** to sho
 <details>
 <summary><b>Can I use it on several sites?</b></summary>
 
-Yes. Import the workflow once per site so each has its own keys and chats. **Export** and **Import** in the plugin copy your design from one site to the next.
+Yes. Create the workflow once per site, so each has its own keys and chats. **Export** and **Import** in the plugin copy your design from one site to the next.
 </details>
 
 <details>
